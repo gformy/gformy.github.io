@@ -71,6 +71,15 @@ h1{font:700 clamp(30px,7vw,50px)/1.05 Fredoka,sans-serif;margin:6px 0 8px;text-w
 .answer.show{display:block;animation:pop .4s}
 .hint{font-size:14px;color:var(--muted);margin-top:10px}
 footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
+.rosaBox{display:grid;place-items:center;margin:6px 0 14px;padding:10px 0 4px;border-radius:18px;background:radial-gradient(circle at 50% 35%,light-dark(#ffe3e8,#3a1a20),transparent 70%)}
+.rosa{width:min(220px,60vw);height:auto;overflow:visible;filter:drop-shadow(0 8px 14px #6e071833)}
+.stelo{stroke-dasharray:200;stroke-dashoffset:200;animation:stelo .7s ease-out forwards}
+.foglia{transform-box:fill-box;transform-origin:left center;transform:scale(0);animation:boccio .5s .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.f2{transform-origin:right center;animation-delay:.6s}
+.pet{transform-box:fill-box;transform-origin:center bottom;transform:scale(0);animation:boccio .6s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stelo{to{stroke-dashoffset:0}}
+@keyframes boccio{to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.stelo,.foglia,.pet{animation:none;transform:none;stroke-dashoffset:0}}
 #burst{position:fixed;inset:0;pointer-events:none;z-index:25;width:100%;height:100%}
 @media(prefers-reduced-motion:reduce){.leaf,.card,.toast{transition:none;animation:none!important}#snow{display:none}}
 </style>
@@ -104,7 +113,7 @@ const ANNO = 2026;
 /* tipi: msg (messaggio), buono (gratta e vinci), domanda (con risposta da svelare),
    canzone (con link), missione, regalo (indizio per un regalo vero) */
 const GIORNI = {
- 1:{t:"msg",h:"Benvenuta nel tuo Avvento",p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Ogni mattina si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
+ 1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni giorno a mezzogiorno si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
  2:{t:"buono",h:"Il primo buono",b:"Vale una colazione a letto",s:"Si riscatta un sabato o una domenica a scelta"},
  3:{t:"domanda",h:"Domanda del giorno",p:["Qual è la prima cosa che ho notato di te?"],a:"Il tuo sorriso. Poi, piano piano, tutto il resto."},
  4:{t:"canzone",h:"Una canzone per oggi",p:["Mettila in cuffia mentre vai al lavoro e pensa a me."],l:"All of Me, John Legend",u:"https://www.youtube.com/results?search_query=john+legend+all+of+me"},
@@ -209,6 +218,8 @@ function apri(n){
   let h=`<button class="x" aria-label="Chiudi">×</button><span class="tag">${TIPI[g.t]}</span><span class="day">${n} dicembre</span><h2 id="mt">${esc(g.h)}</h2>`;
   (g.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+  if(g.rosa)h+=rosa();
+  (g.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.t==="buono")h+=`<div class="coupon"><div><strong>${esc(g.b)}</strong><small>${esc(g.s||"")}</small></div><canvas></canvas></div><p class="hint" id="gh">Gratta con il dito per scoprire il buono</p>`;
   if(g.t==="domanda")h+=`<button class="btn ghost" id="sv">Scopri la risposta</button><div class="answer" id="ans">${esc(g.a)}</div>`;
   if(g.t==="canzone")h+=`<p><strong>${esc(g.l)}</strong></p><a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">Ascoltala</a>`;
@@ -217,6 +228,23 @@ function apri(n){
   $("#card .x").focus();
   const sv=$("#sv");if(sv)sv.onclick=()=>{$("#ans").classList.add("show");sv.remove()};
   const cv=$("#card canvas");if(cv)gratta(cv,"g"+n);
+}
+function rosa(){
+  const strato=(n,off,rx,ry,col,rot0,d)=>Array.from({length:n},(_,i)=>{const a=rot0+i*360/n;return`<g transform="rotate(${a})"><ellipse class="pet" style="animation-delay:${d+i*.06}s" cx="0" cy="${-off}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#6e0718" stroke-width="1.2"/></g>`}).join("");
+  return`<div class="rosaBox"><svg class="rosa" viewBox="0 0 200 290" role="img" aria-label="Una rosa rossa">
+  <defs><radialGradient id="rg1" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#ff6a82"/><stop offset="1" stop-color="#9e0c27"/></radialGradient>
+  <radialGradient id="rg2" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#ff3d5f"/><stop offset="1" stop-color="#b3112f"/></radialGradient></defs>
+  <path class="stelo" d="M100 118 C 92 170, 112 215, 98 282" stroke="#2f7a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path class="foglia" style="--o:left" d="M101 190 C 128 166, 152 176, 162 160 C 156 194, 128 206, 101 198Z" fill="#3b8f59" stroke="#245e3a" stroke-width="1.2"/>
+  <path class="foglia f2" d="M103 230 C 76 208, 52 218, 40 204 C 48 238, 76 246, 103 238Z" fill="#3b8f59" stroke="#245e3a" stroke-width="1.2"/>
+  <path d="M104 160 l7 -4 M96 210 l-7 -3 M102 255 l6 -4" stroke="#245e3a" stroke-width="2"/>
+  <path d="M86 120 C 90 108, 96 112, 100 116 C 104 112, 110 108, 114 120 C 106 118, 94 118, 86 120Z" fill="#2f7a4a"/>
+  <g transform="translate(100,86)">
+   ${strato(5,24,30,26,"url(#rg1)",0,.35)}
+   ${strato(5,14,22,19,"url(#rg2)",36,.6)}
+   ${strato(3,7,14,13,"#d81f45",15,.85)}
+   <path class="pet" style="animation-delay:1.05s" d="M-1 -4 C 9 -11, 15 3, 5 9 C -6 14, -13 1, -5 -7 C 2 -12, 10 -3, 3 2" stroke="#6e0718" stroke-width="1.6" fill="#c4163a"/>
+  </g></svg></div>`;
 }
 function chiudi(){$("#modal").classList.remove("show")}
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.closest(".x"))chiudi()});
