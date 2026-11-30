@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il nostro Avvento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenero e giocoso, come un regalo scartato una mattina di dicembre
+   IDEA: una scatola dell'avvento di cartone con 24 sportelli che si aprono davvero
+   PICTURE: la griglia di sportelli stessa, a tutta larghezza, con neve che cade
+   COLOUR and TYPE: rosso bacca pieno, sportelli carta/abete/oro; Fredoka + Nunito
+   LAYOUT: titolo piccolo in alto, griglia subito sotto, modale a scheda per ogni sorpresa */
+:root{color-scheme:light dark;--bg:light-dark(#a8132c,#3e0912);--bg2:light-dark(#8c0f24,#2c060d);--ink:#fff;--paper:#fbf6ef;--pine:#1f5a3d;--gold:#e7b84b;--card:light-dark(#fffaf4,#211418);--cink:light-dark(#2a1418,#f6ecea);--muted:light-dark(#7a5a5f,#bfa7ab);--red:#c8183a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#d9364f55,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) max(4vw,14px) 48px}
+header{text-align:center;margin-bottom:22px}
+h1{font:700 clamp(30px,7vw,50px)/1.05 Fredoka,sans-serif;margin:6px 0 8px;text-wrap:balance;text-shadow:0 3px 0 #0003}
+.sub{margin:0;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.pill{background:#0000002e;border:1px solid #ffffff33;border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill b{font-family:Fredoka;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);grid-auto-flow:dense;gap:10px;padding:12px;background:var(--bg2);border-radius:22px;box-shadow:inset 0 2px 0 #ffffff1a,0 18px 40px #0005}
+@media(min-width:640px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(110px,auto);gap:14px;padding:16px}}
+.door{position:relative;perspective:700px;border:0;padding:0;background:none;cursor:pointer;border-radius:14px;font:inherit;color:inherit}
+.door.w2{grid-column:span 2}.door.big{grid-column:span 2;grid-row:span 2}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.inside{position:absolute;inset:0;border-radius:14px;background:#1a0408;box-shadow:inset 0 4px 12px #000a;display:grid;place-items:center}
+.inside svg{width:38%;max-width:56px;fill:var(--red);filter:drop-shadow(0 0 8px #ff3b5c88)}
+.leaf{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;display:grid;place-items:center;box-shadow:0 4px 0 #0003,inset 0 0 0 2px #ffffff22}
+.leaf::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;margin-top:-3px;border-radius:50%;background:currentColor;opacity:.45}
+.c0 .leaf{background:var(--paper);color:var(--red)}
+.c1 .leaf{background:var(--pine);color:#fff}
+.c2 .leaf{background:var(--gold);color:#5a1220}
+.c3 .leaf{background:#fff;color:var(--pine);background-image:repeating-linear-gradient(45deg,#c8183a14 0 8px,transparent 8px 16px)}
+.num{font:600 clamp(28px,6vw,40px)/1 Fredoka,sans-serif}
+.big .num{font-size:clamp(52px,12vw,84px)}
+.big .leaf{background:radial-gradient(circle at 30% 25%,#ffd877,var(--gold) 60%);color:#7a0f22}
+.big .leaf::before{content:"";position:absolute;inset:auto 0 50%;height:12px;margin-bottom:-6px;background:var(--red)}
+.big .leaf .num{position:relative;z-index:1;background:var(--gold);padding:2px 12px;border-radius:12px}
+.door.open .leaf{transform:rotateY(-108deg)}
+.door.locked .leaf{filter:saturate(.75)}
+.door.today .leaf{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 #0003,0 0 0 4px var(--gold),0 0 24px var(--gold)}}
+.door.shake .leaf{animation:shake .45s}
+@keyframes shake{20%,60%{transform:rotateY(-14deg)}40%,80%{transform:rotateY(-5deg)}}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#fff;color:#2a1418;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px #0005;transition:transform .35s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:#1a0408b3;backdrop-filter:blur(4px)}
+.modal.show{display:grid}
+.card{position:relative;width:min(440px,100%);max-height:88vh;overflow:auto;background:var(--card);color:var(--cink);border-radius:24px;padding:28px 24px 24px;box-shadow:0 24px 60px #000a;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:26px;cursor:pointer}
+.tag{display:inline-block;font:600 13px Fredoka;background:var(--red);color:#fff;padding:4px 12px;border-radius:99px}
+.day{font:600 15px Fredoka;color:var(--muted);margin-left:8px}
+.card h2{font:600 clamp(24px,6vw,30px)/1.1 Fredoka;margin:14px 0 10px;text-wrap:balance}
+.card p{margin:0 0 12px;font-size:17px}
+.card ul{margin:0 0 12px;padding-left:20px;font-size:17px}
+.coupon{position:relative;margin:16px 0 4px;border:3px dashed var(--red);border-radius:18px;padding:22px 16px;text-align:center;background:light-dark(#fff1ec,#2c171b);overflow:hidden;min-height:130px;display:grid;place-items:center}
+.coupon strong{display:block;font:600 24px/1.15 Fredoka;color:var(--red);text-wrap:balance}
+.coupon small{display:block;margin-top:6px;color:var(--muted)}
+.coupon canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:0;border-radius:14px;background:var(--red);color:#fff;font:600 16px Fredoka;cursor:pointer;text-decoration:none;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.answer{display:none;margin-top:12px;padding:14px;border-radius:14px;background:light-dark(#f3ece4,#2c1d20);font-size:17px}
+.answer.show{display:block;animation:pop .4s}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:25;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.leaf,.card,.toast{transition:none;animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<canvas id="burst"></canvas>
+<main>
+  <header>
+    <h1 id="title">Il nostro Avvento</h1>
+    <p class="sub">Uno sportello al giorno a mezzogiorno, dal 1° al 24 dicembre. Niente sbirciatine.</p>
+    <div class="bar">
+      <span class="pill" id="prog"></span>
+      <span class="pill" id="next"></span>
+    </div>
+  </header>
+  <section class="grid" id="grid" aria-label="Calendario dell'Avvento"></section>
+  <footer>Fatto con amore, a Roma</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="card" id="card"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ======= PERSONALIZZA QUI ======= */
+const NOME = "Amore";
+const ANNO = 2026;
+/* tipi: msg (messaggio), buono (gratta e vinci), domanda (con risposta da svelare),
+   canzone (con link), missione, regalo (indizio per un regalo vero) */
+const GIORNI = {
+ 1:{t:"msg",h:"Benvenuta nel tuo Avvento",p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Ogni mattina si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
+ 2:{t:"buono",h:"Il primo buono",b:"Vale una colazione a letto",s:"Si riscatta un sabato o una domenica a scelta"},
+ 3:{t:"domanda",h:"Domanda del giorno",p:["Qual è la prima cosa che ho notato di te?"],a:"Il tuo sorriso. Poi, piano piano, tutto il resto."},
+ 4:{t:"canzone",h:"Una canzone per oggi",p:["Mettila in cuffia mentre vai al lavoro e pensa a me."],l:"All of Me, John Legend",u:"https://www.youtube.com/results?search_query=john+legend+all+of+me"},
+ 5:{t:"msg",h:"Tre cose che amo di te",li:["Come ridi quando cerchi di non ridere","Come mi guardi quando pensi che non me ne accorga","Che con te anche il divano diventa un posto speciale"]},
+ 6:{t:"buono",h:"Serata film",b:"Vale una serata film scelta da te",s:"Senza lamentele, nemmeno sui film strappalacrime"},
+ 7:{t:"missione",h:"Missione del giorno",p:["Oggi mandami una foto di qualcosa che ti fa pensare a me.","Stasera ti dico perché ho indovinato cosa sarebbe stato."]},
+ 8:{t:"buono",h:"Festa dell'Immacolata",b:"Vale l'albero di Natale fatto insieme",s:"Io porto la cioccolata calda, tu decidi dove va il puntale"},
+ 9:{t:"msg",h:"Un ricordo",p:["Ti ricordi il nostro primo appuntamento? Io sì, in ogni dettaglio.","Ero agitato, e tu hai reso tutto semplice. Da lì non ho più smesso di volerti vedere."]},
+ 10:{t:"domanda",h:"Indovina",p:["Quante volte al giorno penso a te?"],a:"Ho perso il conto verso le dieci di mattina. Diciamo: troppe."},
+ 11:{t:"buono",h:"Relax",b:"Vale un massaggio di 20 minuti",s:"Prorogabile a 30 con un bacio"},
+ 12:{t:"msg",h:"Siamo a metà",p:["Mezzo calendario aperto, e io sono ancora fortunatissimo ad averti.","Grazie per la pazienza, per le risate e per tutte le volte che mi fai sentire a casa."]},
+ 13:{t:"canzone",h:"Santa Lucia",p:["Il giorno più corto dell'anno, secondo la tradizione. Per allungarlo, ecco una canzone."],l:"Perfect, Ed Sheeran",u:"https://www.youtube.com/results?search_query=ed+sheeran+perfect"},
+ 14:{t:"missione",h:"Missione del giorno",p:["Stasera, dopo cena, telefoni in un cassetto.","Solo noi due, una coperta e quello che ci va di fare."]},
+ 15:{t:"buono",h:"Chef per una sera",b:"Vale una cena cucinata da me",s:"Menu a tua scelta, i piatti li lavo io"},
+ 16:{t:"msg",h:"Una cosa che non ti dico abbastanza",p:["Grazie.","Per le piccole cose che fai senza che nessuno te lo chieda. Le vedo tutte."]},
+ 17:{t:"domanda",h:"Quiz",p:["Se potessi portarti ovunque domani, dove andremmo?"],a:"Dimmelo tu stasera. Prometto di prenderne nota per davvero."},
+ 18:{t:"buono",h:"Coccole",b:"Vale un abbraccio lungo un minuto",s:"Riscattabile su richiesta, anche più volte al giorno"},
+ 19:{t:"regalo",h:"Caccia al tesoro",p:["Oggi c'è qualcosa di vero da trovare.","Indizio: controlla la tasca del tuo cappotto."]},
+ 20:{t:"buono",h:"Luci di Natale",b:"Vale una passeggiata in centro tra le luci",s:"Con caldarroste incluse"},
+ 21:{t:"canzone",h:"Ultima canzone dell'Avvento",p:["Questa è per ballare in cucina, anche se nessuno dei due sa ballare."],l:"Last Christmas, Wham!",u:"https://www.youtube.com/results?search_query=last+christmas+wham"},
+ 22:{t:"missione",h:"Missione del giorno",p:["Scrivi su un foglietto un desiderio per il nuovo anno, piegalo e tienilo.","Io farò lo stesso. Li apriamo insieme a Capodanno."]},
+ 23:{t:"msg",h:"Domani è la vigilia",p:["Ventitré sportelli aperti. Ne manca uno solo.","Il più bello però me l'hai già fatto tu, il giorno in cui hai detto di sì."]},
+ 24:{t:"regalo",h:"Il gran finale",p:["Buona vigilia, "+NOME+".","Il tuo regalo ti aspetta. Chiudi gli occhi, contami fino a dieci e chiamami."]}
+};
+const ORDINE=[7,15,2,24,19,11,4,22,13,1,18,9,21,6,16,3,12,20,8,14,23,5,10,17];
+const LARGHI=[19,12,1];
+/* ================================== */
+
+const TIPI={msg:"Messaggio",buono:"Gratta e vinci",domanda:"Domanda",canzone:"Canzone",missione:"Missione",regalo:"Sorpresa"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg>';
+const anteprima=location.hash==="#anteprima";
+let aperti=new Set();
+try{aperti=new Set(JSON.parse(localStorage.getItem("avvento-aperti")||"[]"))}catch(e){}
+const salva=()=>{try{localStorage.setItem("avvento-aperti",JSON.stringify([...aperti]))}catch(e){}};
+
+$("#title").textContent="L'Avvento di "+NOME;
+
+function oggiRoma(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24};
+}
+const ORA=12; /* ora di apertura delle caselle (ora italiana) */
+function sbloccato(n){
+  if(anteprima)return true;
+  const o=oggiRoma();
+  return o.y>ANNO||(o.y===ANNO&&o.m===12&&(o.d>n||(o.d===n&&o.h>=ORA)));
+}
+function oggiN(){const o=oggiRoma();return o.y===ANNO&&o.m===12&&o.d<=24&&o.h>=ORA?o.d:0}
+
+function render(){
+  const t=oggiN();
+  $("#grid").innerHTML=ORDINE.map((n,i)=>{
+    const cls=["door","c"+(i%4)];
+    if(n===24)cls.push("big");else if(LARGHI.includes(n))cls.push("w2");
+    if(aperti.has(n))cls.push("open");
+    if(!sbloccato(n))cls.push("locked");
+    if(n===t&&!aperti.has(n))cls.push("today");
+    const stato=sbloccato(n)?(aperti.has(n)?"aperto":"da aprire"):"chiuso";
+    return `<button class="${cls.join(" ")}" data-n="${n}" aria-label="${n} dicembre, ${stato}"><span class="inside">${heart}</span><span class="leaf"><span class="num">${n}</span></span></button>`;
+  }).join("");
+  const k=[...aperti].filter(n=>sbloccato(n)).length;
+  $("#prog").innerHTML=`<b>${k}</b> di 24 aperti`;
+  tick();
+}
+
+function tick(){
+  let prossimo=0;
+  for(let n=1;n<=24;n++)if(!sbloccato(n)){prossimo=n;break}
+  const el=$("#next");
+  if(!prossimo){el.textContent=anteprima?"Modalità anteprima":"Buon Natale!";return}
+  const target=Date.UTC(ANNO,11,prossimo,ORA-1);
+  let ms=Math.max(0,target-Date.now());
+  if(ms===0){render();return}
+  const g=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  const pad=x=>String(x).padStart(2,"0");
+  el.innerHTML=`Il <b>${prossimo}</b> si apre tra <b>${g?g+"g ":""}${pad(h)}:${pad(m)}:${pad(s)}</b>`;
+}
+setInterval(tick,1000);
+
+let toastT;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+
+$("#grid").addEventListener("click",e=>{
+  const b=e.target.closest(".door");if(!b)return;
+  const n=+b.dataset.n;
+  if(!sbloccato(n)){
+    b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+    toast(["Ehi, niente sbirciatine!","Pazienza, si apre il "+n+" dicembre alle "+ORA+":00","Ci hai provato…"][n%3]);
+    return;
+  }
+  if(!aperti.has(n)){
+    aperti.add(n);salva();b.classList.add("open");b.classList.remove("today");
+    const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+    setTimeout(()=>{apri(n);render()},750);
+  }else apri(n);
+});
+
+function apri(n){
+  const g=GIORNI[n];
+  let h=`<button class="x" aria-label="Chiudi">×</button><span class="tag">${TIPI[g.t]}</span><span class="day">${n} dicembre</span><h2 id="mt">${esc(g.h)}</h2>`;
+  (g.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
+  if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
+  if(g.t==="buono")h+=`<div class="coupon"><div><strong>${esc(g.b)}</strong><small>${esc(g.s||"")}</small></div><canvas></canvas></div><p class="hint" id="gh">Gratta con il dito per scoprire il buono</p>`;
+  if(g.t==="domanda")h+=`<button class="btn ghost" id="sv">Scopri la risposta</button><div class="answer" id="ans">${esc(g.a)}</div>`;
+  if(g.t==="canzone")h+=`<p><strong>${esc(g.l)}</strong></p><a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">Ascoltala</a>`;
+  $("#card").innerHTML=h;
+  $("#modal").classList.add("show");
+  $("#card .x").focus();
+  const sv=$("#sv");if(sv)sv.onclick=()=>{$("#ans").classList.add("show");sv.remove()};
+  const cv=$("#card canvas");if(cv)gratta(cv,"g"+n);
+}
+function chiudi(){$("#modal").classList.remove("show")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.closest(".x"))chiudi()});
+addEventListener("keydown",e=>{if(e.key==="Escape")chiudi()});
+
+function gratta(cv,key){
+  let fatti=new Set();try{fatti=new Set(JSON.parse(localStorage.getItem("avvento-gratta")||"[]"))}catch(e){}
+  if(fatti.has(key)){cv.remove();$("#gh")?.remove();return}
+  const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const c=cv.getContext("2d");c.scale(dpr,dpr);
+  const gr=c.createLinearGradient(0,0,r.width,r.height);
+  gr.addColorStop(0,"#d9b25a");gr.addColorStop(.5,"#f5dc8f");gr.addColorStop(1,"#c99a3c");
+  c.fillStyle=gr;c.fillRect(0,0,r.width,r.height);
+  c.fillStyle="#7a0f22";c.font="600 20px Fredoka, sans-serif";c.textAlign="center";c.textBaseline="middle";
+  c.fillText("Gratta qui",r.width/2,r.height/2);
+  c.globalCompositeOperation="destination-out";
+  let giu=false,last=null,finito=false;
+  const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  const traccia=([x,y])=>{c.lineWidth=36;c.lineCap="round";c.beginPath();c.moveTo(...(last||[x,y]));c.lineTo(x,y);c.stroke();last=[x,y]};
+  const controlla=()=>{
+    if(finito)return;
+    const d=c.getImageData(0,0,cv.width,cv.height).data;let v=0,t=0;
+    for(let i=3;i<d.length;i+=64){t++;if(d[i]===0)v++}
+    if(v/t>.5){finito=true;cv.style.opacity=0;setTimeout(()=>cv.remove(),500);$("#gh")?.remove();
+      fatti.add(key);try{localStorage.setItem("avvento-gratta",JSON.stringify([...fatti]))}catch(e){}
+      const b=cv.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2)}
+  };
+  cv.addEventListener("pointerdown",e=>{giu=true;last=null;cv.setPointerCapture(e.pointerId);traccia(pos(e))});
+  cv.addEventListener("pointermove",e=>{if(giu)traccia(pos(e))});
+  cv.addEventListener("pointerup",()=>{giu=false;controlla()});
+  cv.addEventListener("pointercancel",()=>{giu=false});
+}
+
+/* neve */
+const ridotto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sn=$("#snow"),sc=sn.getContext("2d");let fiocchi=[];
+function dimSnow(){sn.width=innerWidth;sn.height=innerHeight;fiocchi=Array.from({length:Math.min(90,innerWidth/10)},()=>({x:Math.random()*sn.width,y:Math.random()*sn.height,r:Math.random()*2.6+.8,v:Math.random()*.6+.3,o:Math.random()*6}))}
+const ro=new ResizeObserver(dimSnow);ro.observe(document.body);
+/* coriandoli */
+const bc=$("#burst"),bx=bc.getContext("2d");let pezzi=[];
+function burst(x,y){
+  if(ridotto)return;
+  const col=["#ffd36b","#ffffff","#ff4d6d","#2f8a5c","#ffb3c1"];
+  for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,s=Math.random()*7+3;pezzi.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,r:Math.random()*5+3,c:col[i%5],rot:Math.random()*6,l:70})}
+}
+function loop(){
+  if(!ridotto){
+    sc.clearRect(0,0,sn.width,sn.height);sc.fillStyle="#ffffffcc";
+    for(const f of fiocchi){f.y+=f.v;f.o+=.01;f.x+=Math.sin(f.o)*.4;if(f.y>sn.height+5){f.y=-5;f.x=Math.random()*sn.width}sc.beginPath();sc.arc(f.x,f.y,f.r,0,7);sc.fill()}
+  }
+  if(bc.width!==innerWidth||bc.height!==innerHeight){bc.width=innerWidth;bc.height=innerHeight}
+  bx.clearRect(0,0,bc.width,bc.height);
+  pezzi=pezzi.filter(p=>p.l-->0);
+  for(const p of pezzi){p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.rot+=.2;bx.save();bx.translate(p.x,p.y);bx.rotate(p.rot);bx.fillStyle=p.c;bx.globalAlpha=Math.min(1,p.l/30);bx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);bx.restore()}
+  requestAnimationFrame(loop);
+}
+render();loop();
+}
+</script>
+</body>
+</html>
