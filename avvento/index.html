@@ -71,6 +71,7 @@ h1{font:700 clamp(30px,7vw,50px)/1.05 Fredoka,sans-serif;margin:6px 0 8px;text-w
 .answer.show{display:block;animation:pop .4s}
 .hint{font-size:14px;color:var(--muted);margin-top:10px}
 footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
+.clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
 .rosaBox{display:grid;place-items:center;margin:6px 0 14px;padding:10px 0 4px;border-radius:18px;background:radial-gradient(circle at 50% 35%,light-dark(#ffe3e8,#3a1a20),transparent 70%)}
 .rosa{width:min(220px,60vw);height:auto;overflow:visible;filter:drop-shadow(0 8px 14px #6e071833)}
 .stelo{stroke-dasharray:200;stroke-dashoffset:200;animation:stelo .7s ease-out forwards}
@@ -114,7 +115,7 @@ const ANNO = 2026;
    canzone (con link), missione, regalo (indizio per un regalo vero) */
 const GIORNI = {
  1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni giorno a mezzogiorno si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
- 2:{t:"buono",h:"Il primo buono",b:"Vale una colazione a letto",s:"Si riscatta un sabato o una domenica a scelta"},
+ 2:{t:"regalo",h:"Un regalo saporito",v:"salamino.mp4",vp:"salamino.jpg",p2:["Per te un salamino molto simile a un mio amichetto, solo che questo puoi mangiarlo."]},
  3:{t:"domanda",h:"Domanda del giorno",p:["Qual è la prima cosa che ho notato di te?"],a:"Il tuo sorriso. Poi, piano piano, tutto il resto."},
  4:{t:"canzone",h:"Una canzone per oggi",p:["Mettila in cuffia mentre vai al lavoro e pensa a me."],l:"All of Me, John Legend",u:"https://www.youtube.com/results?search_query=john+legend+all+of+me"},
  5:{t:"msg",h:"Tre cose che amo di te",li:["Come ridi quando cerchi di non ridere","Come mi guardi quando pensi che non me ne accorga","Che con te anche il divano diventa un posto speciale"]},
@@ -219,6 +220,7 @@ function apri(n){
   (g.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   if(g.rosa)h+=rosa();
+  if(g.v)h+=`<video class="clip" src="${esc(g.v)}" poster="${esc(g.vp||"")}" autoplay loop muted playsinline></video>`;
   (g.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.t==="buono")h+=`<div class="coupon"><div><strong>${esc(g.b)}</strong><small>${esc(g.s||"")}</small></div><canvas></canvas></div><p class="hint" id="gh">Gratta con il dito per scoprire il buono</p>`;
   if(g.t==="domanda")h+=`<button class="btn ghost" id="sv">Scopri la risposta</button><div class="answer" id="ans">${esc(g.a)}</div>`;
