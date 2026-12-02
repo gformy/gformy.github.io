@@ -71,6 +71,30 @@ h1{font:700 clamp(30px,7vw,50px)/1.05 Fredoka,sans-serif;margin:6px 0 8px;text-w
 .answer.show{display:block;animation:pop .4s}
 .hint{font-size:14px;color:var(--muted);margin-top:10px}
 footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
+.libroBox{position:relative;display:grid;place-items:center;height:210px;margin:6px 0 14px;border-radius:18px;background:radial-gradient(circle at 50% 55%,light-dark(#ffe9d6,#3a2418),transparent 70%);overflow:hidden}
+.libro{--w:min(124px,32vw);--h:calc(var(--w)*1.35);position:relative;width:calc(var(--w)*2);height:var(--h);perspective:900px;transform:translateX(-25%);animation:centra 1.2s .3s cubic-bezier(.4,0,.2,1) forwards;filter:drop-shadow(0 10px 12px #3a1a0a44)}
+.meta{position:absolute;top:0;width:50%;height:100%;background:#fffaf0;border:1px solid #e3d6c2}
+.sx{left:0;border-radius:8px 2px 2px 8px;opacity:0;animation:appare .1s .85s forwards;box-shadow:inset -10px 0 14px -8px #0002}
+.dx{left:50%;border-radius:2px 8px 8px 2px;box-shadow:inset 10px 0 14px -8px #0002}
+.foglio{padding:18% 12% 0;display:flex;flex-direction:column;gap:9%}
+.foglio i{display:block;height:3px;border-radius:2px;background:#d8c9b2}.foglio i:nth-child(3){width:70%}.foglio i:nth-child(5){width:55%}
+.foglio .cuore{height:auto;background:none;align-self:center;width:26%;margin-top:4%}.foglio .cuore svg{width:100%;fill:var(--red)}
+.foglio{position:absolute;left:50%;top:2px;width:calc(50% - 2px);height:calc(100% - 4px);background:#fffdf7;border-radius:2px 8px 8px 2px;transform-origin:left center;animation:sfoglia 2.6s 1.6s ease-in-out infinite;box-shadow:0 0 6px #0001}
+.cop{position:absolute;left:50%;top:-3px;width:calc(50% + 4px);height:calc(100% + 6px);transform-origin:left center;transform-style:preserve-3d;animation:apriL 1.2s .3s cubic-bezier(.4,0,.2,1) forwards}
+.cop>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border-radius:3px 10px 10px 3px}
+.fr{background:linear-gradient(135deg,#d42a4c,#8c0f24);box-shadow:inset 6px 0 0 #6e0718,inset -2px 0 0 #ffffff22}
+.fr span{font:600 clamp(16px,4.5vw,20px) Fredoka,sans-serif;color:var(--gold);border:2px solid var(--gold);border-radius:8px;padding:4px 10px}
+.rt{transform:rotateY(180deg);background:#f3e3cf;border-radius:10px 3px 3px 10px}
+.rt span{font:600 15px Fredoka,sans-serif;color:#8c0f24;transform:rotate(-6deg)}
+.vola{position:absolute;left:50%;top:55%;width:18px;opacity:0;animation:vola 2.4s calc(1.5s + var(--i)*.35s) ease-out infinite}
+.vola svg{width:100%;fill:var(--red)}
+.vola:nth-of-type(odd){--dx:-50px}.vola:nth-of-type(even){--dx:46px}.vola:nth-of-type(3){--dx:8px}
+@keyframes centra{to{transform:none}}
+@keyframes appare{to{opacity:1}}
+@keyframes apriL{to{transform:rotateY(-178deg)}}
+@keyframes sfoglia{0%,55%,100%{transform:rotateY(0)}25%{transform:rotateY(-35deg)}}
+@keyframes vola{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-120px) scale(1)}}
+@media(prefers-reduced-motion:reduce){.libro{transform:none;animation:none}.sx{opacity:1;animation:none}.cop{animation:none;transform:rotateY(-178deg)}.foglio,.vola{animation:none}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -119,7 +143,7 @@ const GIORNI = {
  1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni giorno a mezzogiorno si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
  2:{t:"regalo",h:"Un regalo saporito",v:"salamino.mp4",vp:"salamino.jpg",p2:["Per te un salamino molto simile a un mio amichetto, solo che questo puoi mangiarlo."]},
  3:{t:"canzone",h:"Un caffè insieme",p:["Ogni colazione è magica con te. Anche se oggi non ci sono, ti dedico questa canzone."],sp:"7wJ8nOhAbbqsN5brTk43MB",ps:"PS: guarda il frigo"},
- 4:{t:"canzone",h:"Una canzone per oggi",p:["Mettila in cuffia mentre vai al lavoro e pensa a me."],l:"All of Me, John Legend",u:"https://www.youtube.com/results?search_query=john+legend+all+of+me"},
+ 4:{t:"regalo",h:"Un regalo da sfogliare",libro:true,p:["Oggi la sorpresa è vera: ti ho preso un libro."],p2:["Una storia da vivere pagina dopo pagina, un po' come la nostra.","E ogni volta che lo apri, ricordati che tra le righe c'è anche un pezzetto di me."]},
  5:{t:"msg",h:"Tre cose che amo di te",li:["Come ridi quando cerchi di non ridere","Come mi guardi quando pensi che non me ne accorga","Che con te anche il divano diventa un posto speciale"]},
  6:{t:"buono",h:"Serata film",b:"Vale una serata film scelta da te",s:"Senza lamentele, nemmeno sui film strappalacrime"},
  7:{t:"missione",h:"Missione del giorno",p:["Oggi mandami una foto di qualcosa che ti fa pensare a me.","Stasera ti dico perché ho indovinato cosa sarebbe stato."]},
@@ -222,6 +246,12 @@ function apri(n){
   (g.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   if(g.rosa)h+=rosa();
+  if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
+    <div class="meta sx"></div>
+    <div class="meta dx"></div>
+    <div class="foglio"><i></i><i></i><i></i><i></i><i></i><i class="cuore">${heart}</i></div>
+    <div class="cop"><div class="fr"><span>Per te</span></div><div class="rt"><span>Con amore</span></div></div>
+  </div>${[0,1,2,3,4].map(i=>`<b class="vola" style="--i:${i}">${heart}</b>`).join("")}</div>`;
   if(g.v)h+=`<video class="clip" src="${esc(g.v)}" poster="${esc(g.vp||"")}" autoplay loop muted playsinline></video>`;
   (g.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.t==="buono")h+=`<div class="coupon"><div><strong>${esc(g.b)}</strong><small>${esc(g.s||"")}</small></div><canvas></canvas></div><p class="hint" id="gh">Gratta con il dito per scoprire il buono</p>`;
