@@ -71,6 +71,8 @@ h1{font:700 clamp(30px,7vw,50px)/1.05 Fredoka,sans-serif;margin:6px 0 8px;text-w
 .answer.show{display:block;animation:pop .4s}
 .hint{font-size:14px;color:var(--muted);margin-top:10px}
 footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
+.spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
+.ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
 .rosaBox{display:grid;place-items:center;margin:6px 0 14px;padding:10px 0 4px;border-radius:18px;background:radial-gradient(circle at 50% 35%,light-dark(#ffe3e8,#3a1a20),transparent 70%)}
 .rosa{width:min(220px,60vw);height:auto;overflow:visible;filter:drop-shadow(0 8px 14px #6e071833)}
@@ -116,7 +118,7 @@ const ANNO = 2026;
 const GIORNI = {
  1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni giorno a mezzogiorno si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
  2:{t:"regalo",h:"Un regalo saporito",v:"salamino.mp4",vp:"salamino.jpg",p2:["Per te un salamino molto simile a un mio amichetto, solo che questo puoi mangiarlo."]},
- 3:{t:"domanda",h:"Domanda del giorno",p:["Qual è la prima cosa che ho notato di te?"],a:"Il tuo sorriso. Poi, piano piano, tutto il resto."},
+ 3:{t:"canzone",h:"Un caffè insieme",p:["Ogni colazione è magica con te. Anche se oggi non ci sono, ti dedico questa canzone."],sp:"7wJ8nOhAbbqsN5brTk43MB",ps:"PS: guarda il frigo"},
  4:{t:"canzone",h:"Una canzone per oggi",p:["Mettila in cuffia mentre vai al lavoro e pensa a me."],l:"All of Me, John Legend",u:"https://www.youtube.com/results?search_query=john+legend+all+of+me"},
  5:{t:"msg",h:"Tre cose che amo di te",li:["Come ridi quando cerchi di non ridere","Come mi guardi quando pensi che non me ne accorga","Che con te anche il divano diventa un posto speciale"]},
  6:{t:"buono",h:"Serata film",b:"Vale una serata film scelta da te",s:"Senza lamentele, nemmeno sui film strappalacrime"},
@@ -224,7 +226,9 @@ function apri(n){
   (g.p2||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.t==="buono")h+=`<div class="coupon"><div><strong>${esc(g.b)}</strong><small>${esc(g.s||"")}</small></div><canvas></canvas></div><p class="hint" id="gh">Gratta con il dito per scoprire il buono</p>`;
   if(g.t==="domanda")h+=`<button class="btn ghost" id="sv">Scopri la risposta</button><div class="answer" id="ans">${esc(g.a)}</div>`;
-  if(g.t==="canzone")h+=`<p><strong>${esc(g.l)}</strong></p><a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">Ascoltala</a>`;
+  if(g.sp)h+=`<iframe class="spot" src="https://open.spotify.com/embed/track/${esc(g.sp)}?utm_source=generator&theme=0" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify"></iframe><p class="hint" style="margin-top:-8px"><a href="https://open.spotify.com/track/${esc(g.sp)}" target="_blank" rel="noopener" style="color:inherit">Non parte? Aprila su Spotify</a></p>`;
+  if(g.ps)h+=`<p class="ps">${esc(g.ps)}</p>`;
+  if(g.t==="canzone"&&g.u)h+=`<p><strong>${esc(g.l)}</strong></p><a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">Ascoltala</a>`;
   $("#card").innerHTML=h;
   $("#modal").classList.add("show");
   $("#card .x").focus();
