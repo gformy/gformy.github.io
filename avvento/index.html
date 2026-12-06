@@ -108,6 +108,10 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes sorge{to{transform:none;opacity:1}}
 @keyframes sale{0%{opacity:0;translate:0 20px}25%{opacity:1}100%{opacity:0;translate:0 -30px}}
 @media(prefers-reduced-motion:reduce){.sole,.mura,.arco{animation:none;opacity:1;transform:none}.cuori path{animation:none;opacity:1}}
+.capBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,light-dark(#fff0e6,#2c1a1d),light-dark(#ffe1d2,#3a2024))}
+.capBox svg{display:block;width:100%;height:auto}
+.luce{transform-box:fill-box;transform-origin:center;opacity:0;animation:brilla 1.6s ease-in-out infinite}
+@keyframes brilla{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -160,7 +164,7 @@ const GIORNI = {
  5:{t:"regalo",h:"Il tuo primo sponsor",timbro:"Sponsor ufficiale",p:["Ti amo e ti supporto in tutte le tue follie, anche le più impensabili."],p2:["Così, per la tua futura carriera, ho fatto il primo investimento: una skincare per piedi da vera star.","Unica condizione: il primo abbonamento è mio. Gratis."]},
  6:{t:"canzone",h:"Bella",p:["Sei bella quando ti svegli spettinata e mi guardi ancora mezza addormentata.","Sei bella quando ridi forte, quando ti arrabbi, quando pensi che nessuno ti stia guardando. Io ti guardo sempre."],sp:"3jUF7u7YdY4OYR0vgspwnE",p2:["Ma la cosa più bella di te non si vede allo specchio: è come fai sentire chi ti sta accanto. Io, per esempio, mi sento fortunato ogni giorno."]},
  7:{t:"ricordo",h:"Dove tutto è cominciato",colosseo:true,p:["Ti ricordi il nostro primo appuntamento? Il Colosseo davanti a noi, e io che non riuscivo a smettere di guardare te.","Duemila anni di storia in quel posto, eppure la parte che ricordo meglio è la nostra."],p2:["Oggi ho un piccolo regalo che ci riporta proprio lì. Quando lo apri, pensa a quel giorno: io lo faccio spesso."]},
- 8:{t:"buono",h:"Festa dell'Immacolata",b:"Vale l'albero di Natale fatto insieme",s:"Io porto la cioccolata calda, tu decidi dove va il puntale"},
+ 8:{t:"regalo",h:"Più splendente delle luci",capelli:true,p:["Oggi è l'Immacolata: si accendono le luci di Natale, ma quella che brilla di più resti tu.","Per i tuoi capelli, che adoro accarezzare, un aiutino per essere perfetta in metà tempo."],p2:["Così l'altra metà del tempo la passi con me."]},
  9:{t:"msg",h:"Un ricordo",p:["Ti ricordi il nostro primo appuntamento? Io sì, in ogni dettaglio.","Ero agitato, e tu hai reso tutto semplice. Da lì non ho più smesso di volerti vedere."]},
  10:{t:"domanda",h:"Indovina",p:["Quante volte al giorno penso a te?"],a:"Ho perso il conto verso le dieci di mattina. Diciamo: troppe."},
  11:{t:"buono",h:"Relax",b:"Vale un massaggio di 20 minuti",s:"Prorogabile a 30 con un bacio"},
@@ -260,6 +264,7 @@ function apri(n){
   if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   if(g.timbro)h+=`<div class="timbroBox"><span class="timbro">${esc(g.timbro)}</span></div>`;
   if(g.colosseo)h+=colosseo();
+  if(g.capelli)h+=capelli();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -295,6 +300,22 @@ function colosseo(){
   <rect y="166" width="320" height="14" fill="#6b3a1e"/>
   <g class="cuori" fill="#c8183a">${[0,1,2].map(i=>`<path style="animation-delay:${2+i*.5}s" transform="translate(${120+i*40} 40) scale(.7)" d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/>`).join("")}</g>
   </svg></div>`;
+}
+function capelli(){
+  const ys=[48,62,76,90,104];
+  const onda=(y,a)=>`M20 ${y} Q55 ${y-a} 90 ${y} T160 ${y} T230 ${y} T300 ${y}`;
+  const ciocche=ys.map((y,i)=>{const a=12+(i%2)*4;return`<path d="${onda(y,a)}" stroke="${i%2?"#8a4b24":"#6b3a1e"}" stroke-width="9" fill="none" stroke-linecap="round"><animate attributeName="d" dur="3.2s" repeatCount="indefinite" keyTimes="0;.15;.7;.9;1" values="${onda(y,a)};${onda(y,a)};${onda(y,0)};${onda(y,0)};${onda(y,a)}"/></path>`}).join("");
+  const luci=[60,120,180,240].map((x,i)=>`<path class="luce" style="animation-delay:${.6+i*.35}s" transform="translate(${x} ${30+(i%2)*90})" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#ffd36b"/>`).join("");
+  return`<div class="capBox"><svg viewBox="0 -14 320 160" role="img" aria-label="Una spazzola che rende lisci dei capelli mossi">
+  ${ciocche}
+  <path d="M20 58 Q120 50 300 58" stroke="#ffffff55" stroke-width="2" fill="none"/>
+  ${luci}
+  <g><animateTransform attributeName="transform" type="translate" dur="3.2s" repeatCount="indefinite" keyTimes="0;.15;.7;.9;1" values="-30 0;-30 0;350 0;350 0;-30 0"/>
+   <rect x="-9" y="-6" width="18" height="40" rx="9" fill="#7a0f22"/>
+   <rect x="-24" y="30" width="48" height="94" rx="22" fill="#c8183a"/>
+   <rect x="-18" y="36" width="36" height="82" rx="17" fill="#2a1418"/>
+   ${[0,1,2,3,4,5].map(r=>[0,1,2].map(c=>`<circle cx="${-10+c*10}" cy="${44+r*13}" r="2.2" fill="#e7b84b"/>`).join("")).join("")}
+  </g></svg></div>`;
 }
 function rosa(){
   const strato=(n,off,rx,ry,col,rot0,d)=>Array.from({length:n},(_,i)=>{const a=rot0+i*360/n;return`<g transform="rotate(${a})"><ellipse class="pet" style="animation-delay:${d+i*.06}s" cx="0" cy="${-off}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#6e0718" stroke-width="1.2"/></g>`}).join("");
