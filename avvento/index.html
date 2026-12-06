@@ -99,6 +99,15 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 .timbro{font:700 clamp(20px,6vw,26px)/1 Fredoka,sans-serif;color:var(--red);border:4px solid var(--red);border-radius:10px;padding:10px 16px;letter-spacing:.02em;transform:rotate(-8deg);opacity:0;animation:timbra .5s .35s cubic-bezier(.3,1.6,.5,1) forwards;box-shadow:inset 0 0 0 3px light-dark(#fffaf4,#211418),inset 0 0 0 5px var(--red)}
 @keyframes timbra{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.92;transform:rotate(-8deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){.timbro{animation:none;opacity:.92}}
+.colBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px #6b3a1e33}
+.col{display:block;width:100%;height:auto}
+.sole{transform-box:fill-box;transform-origin:center;transform:translateY(40px);opacity:0;animation:sorge 1.4s .1s ease-out forwards}
+.mura{opacity:0;animation:appare .8s .3s forwards}
+.arco{opacity:0;animation:appare .3s forwards}
+.cuori path{opacity:0;transform-box:fill-box;animation:sale 3s ease-out infinite}
+@keyframes sorge{to{transform:none;opacity:1}}
+@keyframes sale{0%{opacity:0;translate:0 20px}25%{opacity:1}100%{opacity:0;translate:0 -30px}}
+@media(prefers-reduced-motion:reduce){.sole,.mura,.arco{animation:none;opacity:1;transform:none}.cuori path{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -150,7 +159,7 @@ const GIORNI = {
  4:{t:"regalo",h:"Un regalo da sfogliare",libro:true,p:["Oggi c'è un libro che ho scelto pensando a te."],p2:["Una storia da vivere pagina dopo pagina, un po' come la nostra.","E ogni volta che lo apri, ricordati che tra le righe c'è anche un pezzetto di me."]},
  5:{t:"regalo",h:"Il tuo primo sponsor",timbro:"Sponsor ufficiale",p:["Ti amo e ti supporto in tutte le tue follie, anche le più impensabili."],p2:["Così, per la tua futura carriera, ho fatto il primo investimento: una skincare per piedi da vera star.","Unica condizione: il primo abbonamento è mio. Gratis."]},
  6:{t:"canzone",h:"Bella",p:["Sei bella quando ti svegli spettinata e mi guardi ancora mezza addormentata.","Sei bella quando ridi forte, quando ti arrabbi, quando pensi che nessuno ti stia guardando. Io ti guardo sempre."],sp:"3jUF7u7YdY4OYR0vgspwnE",p2:["Ma la cosa più bella di te non si vede allo specchio: è come fai sentire chi ti sta accanto. Io, per esempio, mi sento fortunato ogni giorno."]},
- 7:{t:"missione",h:"Missione del giorno",p:["Oggi mandami una foto di qualcosa che ti fa pensare a me.","Stasera ti dico perché ho indovinato cosa sarebbe stato."]},
+ 7:{t:"ricordo",h:"Dove tutto è cominciato",colosseo:true,p:["Ti ricordi il nostro primo appuntamento? Il Colosseo davanti a noi, e io che non riuscivo a smettere di guardare te.","Duemila anni di storia in quel posto, eppure la parte che ricordo meglio è la nostra."],p2:["Oggi ho un piccolo regalo che ci riporta proprio lì. Quando lo apri, pensa a quel giorno: io lo faccio spesso."]},
  8:{t:"buono",h:"Festa dell'Immacolata",b:"Vale l'albero di Natale fatto insieme",s:"Io porto la cioccolata calda, tu decidi dove va il puntale"},
  9:{t:"msg",h:"Un ricordo",p:["Ti ricordi il nostro primo appuntamento? Io sì, in ogni dettaglio.","Ero agitato, e tu hai reso tutto semplice. Da lì non ho più smesso di volerti vedere."]},
  10:{t:"domanda",h:"Indovina",p:["Quante volte al giorno penso a te?"],a:"Ho perso il conto verso le dieci di mattina. Diciamo: troppe."},
@@ -173,7 +182,7 @@ const ORDINE=[7,15,2,24,19,11,4,22,13,1,18,9,21,6,16,3,12,20,8,14,23,5,10,17];
 const LARGHI=[19,12,1];
 /* ================================== */
 
-const TIPI={msg:"Messaggio",buono:"Gratta e vinci",domanda:"Domanda",canzone:"Canzone",missione:"Missione",regalo:"Sorpresa"};
+const TIPI={ricordo:"Ricordo",msg:"Messaggio",buono:"Gratta e vinci",domanda:"Domanda",canzone:"Canzone",missione:"Missione",regalo:"Sorpresa"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg>';
@@ -250,6 +259,7 @@ function apri(n){
   (g.p||[]).forEach(x=>h+=`<p>${esc(x)}</p>`);
   if(g.li)h+="<ul>"+g.li.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>";
   if(g.timbro)h+=`<div class="timbroBox"><span class="timbro">${esc(g.timbro)}</span></div>`;
+  if(g.colosseo)h+=colosseo();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -269,6 +279,22 @@ function apri(n){
   $("#card .x").focus();
   const sv=$("#sv");if(sv)sv.onclick=()=>{$("#ans").classList.add("show");sv.remove()};
   const cv=$("#card canvas");if(cv)gratta(cv,"g"+n);
+}
+function colosseo(){
+  const fila=(y,h,n,x0,w,d)=>Array.from({length:n},(_,i)=>{const x=x0+i*w;return`<path class="arco" style="animation-delay:${(d+i*.04).toFixed(2)}s" d="M${x+3} ${y+h} v-${h-6} a${w/2-3} ${w/2-3} 0 0 1 ${w-6} 0 v${h-6}z"/>`}).join("");
+  return`<div class="colBox"><svg class="col" viewBox="0 0 320 180" role="img" aria-label="Il Colosseo al tramonto">
+  <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b267"/><stop offset=".6" stop-color="#f4845f"/><stop offset="1" stop-color="#f25c54"/></linearGradient>
+  <linearGradient id="pietra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d3a8"/><stop offset="1" stop-color="#c9955e"/></linearGradient></defs>
+  <rect width="320" height="180" fill="url(#cielo)"/>
+  <circle class="sole" cx="268" cy="38" r="22" fill="#ffe29a"/>
+  <g class="mura">
+   <path d="M30 168 V64 Q160 40 290 52 L290 76 L268 78 L262 96 L250 100 L246 120 L290 120 V168Z" fill="url(#pietra)" stroke="#a8743f" stroke-width="1.5"/>
+   <g fill="#7a4a24" opacity=".85">${fila(132,34,14,34,15.5,.5)}${fila(98,30,13,34,15.5,.9)}${fila(70,24,13,34,15.5,1.3)}</g>
+   <path d="M30 98 H246 M30 132 H290 M30 70 Q150 52 262 60" stroke="#a8743f" stroke-width="2" fill="none"/>
+  </g>
+  <rect y="166" width="320" height="14" fill="#6b3a1e"/>
+  <g class="cuori" fill="#c8183a">${[0,1,2].map(i=>`<path style="animation-delay:${2+i*.5}s" transform="translate(${120+i*40} 40) scale(.7)" d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z"/>`).join("")}</g>
+  </svg></div>`;
 }
 function rosa(){
   const strato=(n,off,rx,ry,col,rot0,d)=>Array.from({length:n},(_,i)=>{const a=rot0+i*360/n;return`<g transform="rotate(${a})"><ellipse class="pet" style="animation-delay:${d+i*.06}s" cx="0" cy="${-off}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#6e0718" stroke-width="1.2"/></g>`}).join("");
