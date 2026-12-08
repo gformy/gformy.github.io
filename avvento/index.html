@@ -112,6 +112,23 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 .capBox svg{display:block;width:100%;height:auto}
 .luce{transform-box:fill-box;transform-origin:center;opacity:0;animation:brilla 1.6s ease-in-out infinite}
 @keyframes brilla{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+.picBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px #2f7a4a2e}
+.picBox svg{display:block;width:100%;height:auto}
+.raggi{animation:gira 14s linear infinite}
+.nuv{animation:nuvola 18s linear infinite}
+.farf{transform-box:fill-box;transform-origin:center;animation:ali .25s ease-in-out infinite alternate}
+.cin{animation:brindisi 2.4s ease-in-out infinite}
+.cin.bdx{animation-name:brindisi2}
+.cuoreCin{opacity:0;transform-box:fill-box;animation:cuoreCin 2.4s ease-out infinite}
+.coperchio{transform-box:fill-box;transform-origin:0 100%;animation:coperchio 2.4s ease-in-out infinite}
+@keyframes gira{to{rotate:360deg}}
+@keyframes nuvola{from{translate:-120px 0}to{translate:340px 0}}
+@keyframes ali{to{scale:.35 1}}
+@keyframes brindisi{0%,30%,100%{rotate:0deg}45%,55%{rotate:14deg}}
+@keyframes brindisi2{0%,30%,100%{rotate:0deg}45%,55%{rotate:-14deg}}
+@keyframes cuoreCin{0%,45%{opacity:0;translate:0 6px}55%{opacity:1}90%,100%{opacity:0;translate:0 -18px}}
+@keyframes coperchio{0%,60%,100%{rotate:0deg}75%,85%{rotate:-25deg}}
+@media(prefers-reduced-motion:reduce){.raggi,.nuv,.farf,.cin,.coperchio{animation:none}.cuoreCin{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -165,7 +182,7 @@ const GIORNI = {
  6:{t:"canzone",h:"Bella",p:["Sei bella quando ti svegli spettinata e mi guardi ancora mezza addormentata.","Sei bella quando ridi forte, quando ti arrabbi, quando pensi che nessuno ti stia guardando. Io ti guardo sempre."],sp:"3jUF7u7YdY4OYR0vgspwnE",p2:["Ma la cosa più bella di te non si vede allo specchio: è come fai sentire chi ti sta accanto. Io, per esempio, mi sento fortunato ogni giorno."]},
  7:{t:"ricordo",h:"Dove tutto è cominciato",colosseo:true,p:["Ti ricordi il nostro primo appuntamento? Il Colosseo davanti a noi, e io che non riuscivo a smettere di guardare te.","Duemila anni di storia in quel posto, eppure la parte che ricordo meglio è la nostra."],p2:["Oggi ho un piccolo regalo che ci riporta proprio lì. Quando lo apri, pensa a quel giorno: io lo faccio spesso."]},
  8:{t:"regalo",h:"Più splendente delle luci",capelli:true,p:["Oggi è l'Immacolata: si accendono le luci di Natale, ma quella che brilla di più resti tu.","Per i tuoi capelli, che adoro accarezzare, un aiutino per essere perfetta in metà tempo."],p2:["Così l'altra metà del tempo la passi con me."]},
- 9:{t:"msg",h:"Un ricordo",p:["Ti ricordi il nostro primo appuntamento? Io sì, in ogni dettaglio.","Ero agitato, e tu hai reso tutto semplice. Da lì non ho più smesso di volerti vedere."]},
+ 9:{t:"msg",h:"Picnic per due",picnic:true,p:["Una coperta, un cestino, il sole e te: non mi serve altro."],p2:["Amo anche le tue piccole ossessioni: le cose sistemate esattamente a modo tuo, le manie che fai finta di non avere, le fissazioni che mi fanno ridere ogni volta.","Le conosco tutte, e non ne cambierei nemmeno una.","Tanto anch'io ne ho una, fissa da quando ti conosco: sei tu."]},
  10:{t:"domanda",h:"Indovina",p:["Quante volte al giorno penso a te?"],a:"Ho perso il conto verso le dieci di mattina. Diciamo: troppe."},
  11:{t:"buono",h:"Relax",b:"Vale un massaggio di 20 minuti",s:"Prorogabile a 30 con un bacio"},
  12:{t:"msg",h:"Siamo a metà",p:["Mezzo calendario aperto, e io sono ancora fortunatissimo ad averti.","Grazie per la pazienza, per le risate e per tutte le volte che mi fai sentire a casa."]},
@@ -265,6 +282,7 @@ function apri(n){
   if(g.timbro)h+=`<div class="timbroBox"><span class="timbro">${esc(g.timbro)}</span></div>`;
   if(g.colosseo)h+=colosseo();
   if(g.capelli)h+=capelli();
+  if(g.picnic)h+=picnic();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -316,6 +334,38 @@ function capelli(){
    <rect x="-18" y="36" width="36" height="82" rx="17" fill="#2a1418"/>
    ${[0,1,2,3,4,5].map(r=>[0,1,2].map(c=>`<circle cx="${-10+c*10}" cy="${44+r*13}" r="2.2" fill="#e7b84b"/>`).join("")).join("")}
   </g></svg></div>`;
+}
+function picnic(){
+  const H='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+  const nuvola=(x,y,s,d)=>`<g class="nuv" style="animation-duration:${d}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="0" cy="8" r="10"/><circle cx="14" cy="2" r="13"/><circle cx="30" cy="8" r="10"/><rect x="0" y="8" width="30" height="10"/></g></g>`;
+  const bicchiere=(x,dir)=>`<g class="cin ${dir}" style="transform-origin:${x}px 150px"><path d="M${x-6} 120 h12 q0 14 -6 16 q-6 -2 -6 -16z" fill="#c8183a" opacity=".85"/><path d="M${x-6} 120 h12" stroke="#fff" stroke-width="1.2"/><path d="M${x} 136 v12 M${x-5} 148 h10" stroke="#fff" stroke-width="1.6" fill="none"/></g>`;
+  return`<div class="picBox"><svg viewBox="0 0 320 180" role="img" aria-label="Un picnic su un prato al sole">
+  <defs>
+   <linearGradient id="pcielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#dff3ff"/></linearGradient>
+   <pattern id="quadri" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="7" fill="#e0314f"/><rect x="7" y="7" width="7" height="7" fill="#e0314f"/><rect x="7" width="7" height="7" fill="#f28a9c"/><rect y="7" width="7" height="7" fill="#f28a9c"/></pattern>
+  </defs>
+  <rect width="320" height="180" fill="url(#pcielo)"/>
+  <g class="raggi" style="transform-origin:272px 34px">${Array.from({length:8},(_,i)=>`<rect x="270" y="4" width="4" height="12" rx="2" fill="#ffd36b" transform="rotate(${i*45} 272 34)"/>`).join("")}</g>
+  <circle cx="272" cy="34" r="15" fill="#ffd36b"/>
+  ${nuvola(30,24,1,18)}${nuvola(150,12,.8,24)}
+  <path d="M0 112 Q80 86 170 104 T320 98 V180 H0Z" fill="#9bd77f"/>
+  <path d="M0 130 Q120 110 220 124 T320 120 V180 H0Z" fill="#6fbf5a"/>
+  <rect x="34" y="70" width="8" height="52" rx="3" fill="#7a4a24"/>
+  <circle cx="38" cy="62" r="22" fill="#4ea548"/><circle cx="24" cy="74" r="14" fill="#4ea548"/><circle cx="52" cy="74" r="14" fill="#4ea548"/>
+  <polygon points="88,134 268,134 300,172 56,172" fill="url(#quadri)" stroke="#c8183a" stroke-width="1"/>
+  <g transform="translate(118 112)">
+   <path d="M6 14 C6 -10 50 -10 50 14" stroke="#8a5a2b" stroke-width="4" fill="none"/>
+   <path d="M0 18 H56 L50 46 H6Z" fill="#c98b4a"/>
+   <path d="M3 26 H53 M5 34 H51 M7 42 H49" stroke="#9c6630" stroke-width="2"/>
+   <g class="coperchio"><path d="M-2 14 H58 V20 H-2Z" fill="#a8703a"/></g>
+   <circle cx="20" cy="13" r="4" fill="#e0314f"/><circle cx="28" cy="11" r="4" fill="#ff5a74"/>
+  </g>
+  ${bicchiere(200,"bsx")}${bicchiere(218,"bdx")}
+  <path class="cuoreCin" transform="translate(203 98) scale(.5)" d="${H}" fill="#c8183a"/>
+  <g><animateMotion dur="9s" repeatCount="indefinite" path="M-20 80 C60 40 120 110 180 70 S300 60 340 90"/>
+   <g class="farf"><ellipse cx="-4" cy="0" rx="5" ry="7" fill="#ff8fab"/><ellipse cx="4" cy="0" rx="5" ry="7" fill="#ff8fab"/><rect x="-1" y="-6" width="2" height="12" rx="1" fill="#5a1220"/></g>
+  </g>
+  </svg></div>`;
 }
 function rosa(){
   const strato=(n,off,rx,ry,col,rot0,d)=>Array.from({length:n},(_,i)=>{const a=rot0+i*360/n;return`<g transform="rotate(${a})"><ellipse class="pet" style="animation-delay:${d+i*.06}s" cx="0" cy="${-off}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#6e0718" stroke-width="1.2"/></g>`}).join("");
