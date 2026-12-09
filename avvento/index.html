@@ -164,7 +164,7 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 <main>
   <header>
     <h1 id="title">Il nostro Avvento</h1>
-    <p class="sub">Uno sportello al giorno alle 9:00, dal 1° al 24 dicembre. Niente sbirciatine.</p>
+    <p class="sub">Uno sportello al giorno a mezzanotte, dal 1° al 24 dicembre. Niente sbirciatine.</p>
     <div class="bar">
       <span class="pill" id="prog"></span>
       <span class="pill" id="next"></span>
@@ -187,7 +187,7 @@ const ANNO = 2026;
 /* tipi: msg (messaggio), buono (gratta e vinci), domanda (con risposta da svelare),
    canzone (con link), missione, regalo (indizio per un regalo vero) */
 const GIORNI = {
- 1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni mattina alle 9 si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
+ 1:{t:"regalo",h:"Benvenuta nel tuo Avvento",rosa:true,p:["Ventiquattro giorni, ventiquattro piccole sorprese, tutte per te.","Si comincia con una rosa, la prima di tante cose belle di questo dicembre."],p2:["Ogni notte a mezzanotte si apre uno sportello nuovo. Prova pure ad aprire quelli di domani: non funziona, ho controllato."]},
  2:{t:"regalo",h:"Un regalo saporito",v:"salamino.mp4",vp:"salamino.jpg",p2:["Per te un salamino molto simile a un mio amichetto, solo che questo puoi mangiarlo."]},
  3:{t:"canzone",h:"Un caffè insieme",p:["Ogni colazione è magica con te. Anche se oggi non ci sono, ti dedico questa canzone."],sp:"7wJ8nOhAbbqsN5brTk43MB",ps:"PS: guarda il frigo"},
  4:{t:"regalo",h:"Un regalo da sfogliare",libro:true,p:["Oggi c'è un libro che ho scelto pensando a te."],p2:["Una storia da vivere pagina dopo pagina, un po' come la nostra.","E ogni volta che lo apri, ricordati che tra le righe c'è anche un pezzetto di me."]},
@@ -231,7 +231,7 @@ function oggiRoma(){
   const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24};
 }
-const ORA=9; /* ora di apertura delle caselle (ora italiana) */
+const ORA=0; /* ora di apertura delle caselle (ora italiana) */
 function sbloccato(n){
   if(anteprima)return true;
   const o=oggiRoma();
@@ -277,7 +277,7 @@ $("#grid").addEventListener("click",e=>{
   const n=+b.dataset.n;
   if(!sbloccato(n)){
     b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
-    toast(["Ehi, niente sbirciatine!","Pazienza, si apre il "+n+" dicembre alle "+ORA+":00","Ci hai provato…"][n%3]);
+    toast(["Ehi, niente sbirciatine!","Pazienza, si apre il "+n+" dicembre "+(ORA?"alle "+ORA+":00":"a mezzanotte"),"Ci hai provato…"][n%3]);
     return;
   }
   if(!aperti.has(n)){
