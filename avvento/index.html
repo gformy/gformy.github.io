@@ -129,6 +129,18 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes cuoreCin{0%,45%{opacity:0;translate:0 6px}55%{opacity:1}90%,100%{opacity:0;translate:0 -18px}}
 @keyframes coperchio{0%,60%,100%{rotate:0deg}75%,85%{rotate:-25deg}}
 @media(prefers-reduced-motion:reduce){.raggi,.nuv,.farf,.cin,.coperchio{animation:none}.cuoreCin{animation:none;opacity:1}}
+.fonBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fff3e4,#3a2418),light-dark(#ffe2cf,#2c171b))}
+.fonBox svg{display:block;width:100%;height:auto}
+.flusso{fill:none;stroke:#c98a5a;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 12;opacity:.55;animation:scorre .9s linear infinite}
+.cupola{transform-box:fill-box;transform-origin:50% 100%;animation:bolle 1.2s ease-in-out infinite alternate}
+.spiedo{animation:intingi 4s ease-in-out infinite}
+.intinto{opacity:0;animation:copri 4s ease-in-out infinite}
+.cuoreF{opacity:0;transform-box:fill-box;animation:sale 3.3s ease-out infinite}
+@keyframes scorre{to{stroke-dashoffset:-18}}
+@keyframes bolle{to{scale:1.06 1.15}}
+@keyframes intingi{0%,15%,85%,100%{translate:-40px -10px}40%,60%{translate:0 0}}
+@keyframes copri{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.flusso,.cupola,.spiedo{animation:none}.intinto{animation:none;opacity:1}.cuoreF{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -183,7 +195,7 @@ const GIORNI = {
  7:{t:"ricordo",h:"Dove tutto è cominciato",colosseo:true,p:["Ti ricordi il nostro primo appuntamento? Il Colosseo davanti a noi, e io che non riuscivo a smettere di guardare te.","Duemila anni di storia in quel posto, eppure la parte che ricordo meglio è la nostra."],p2:["Oggi ho un piccolo regalo che ci riporta proprio lì. Quando lo apri, pensa a quel giorno: io lo faccio spesso."]},
  8:{t:"regalo",h:"Più splendente delle luci",capelli:true,p:["Oggi è l'Immacolata: si accendono le luci di Natale, ma quella che brilla di più resti tu.","Per i tuoi capelli, che adoro accarezzare, un aiutino per essere perfetta in metà tempo."],p2:["Così l'altra metà del tempo la passi con me."]},
  9:{t:"msg",h:"Picnic per due",picnic:true,p:["Una coperta, un cestino, il sole e te: non mi serve altro."],p2:["Amo anche le tue piccole ossessioni: le cose sistemate esattamente a modo tuo, le manie che fai finta di non avere, le fissazioni che mi fanno ridere ogni volta.","Le conosco tutte, e non ne cambierei nemmeno una.","Tanto anch'io ne ho una, fissa da quando ti conosco: sei tu."]},
- 10:{t:"domanda",h:"Indovina",p:["Quante volte al giorno penso a te?"],a:"Ho perso il conto verso le dieci di mattina. Diciamo: troppe."},
+ 10:{t:"regalo",h:"Dolce come te",fontana:true,p:["Dicono che il cioccolato renda felici. Io ho trovato una cosa che funziona meglio: tu."],p2:["Però oggi te lo regalo lo stesso, così sei felice due volte."]},
  11:{t:"buono",h:"Relax",b:"Vale un massaggio di 20 minuti",s:"Prorogabile a 30 con un bacio"},
  12:{t:"msg",h:"Siamo a metà",p:["Mezzo calendario aperto, e io sono ancora fortunatissimo ad averti.","Grazie per la pazienza, per le risate e per tutte le volte che mi fai sentire a casa."]},
  13:{t:"canzone",h:"Santa Lucia",p:["Il giorno più corto dell'anno, secondo la tradizione. Per allungarlo, ecco una canzone."],l:"Perfect, Ed Sheeran",u:"https://www.youtube.com/results?search_query=ed+sheeran+perfect"},
@@ -283,6 +295,7 @@ function apri(n){
   if(g.colosseo)h+=colosseo();
   if(g.capelli)h+=capelli();
   if(g.picnic)h+=picnic();
+  if(g.fontana)h+=fontana();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -365,6 +378,31 @@ function picnic(){
   <g><animateMotion dur="9s" repeatCount="indefinite" path="M-20 80 C60 40 120 110 180 70 S300 60 340 90"/>
    <g class="farf"><ellipse cx="-4" cy="0" rx="5" ry="7" fill="#ff8fab"/><ellipse cx="4" cy="0" rx="5" ry="7" fill="#ff8fab"/><rect x="-1" y="-6" width="2" height="12" rx="1" fill="#5a1220"/></g>
   </g>
+  </svg></div>`;
+}
+function fontana(){
+  const H='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+  const piani=[[62,26],[102,44],[142,62]];
+  let tende="",righe="";
+  piani.forEach(([y,r],i)=>{
+    const [y2,r2]=i<2?piani[i+1]:[176,82];
+    tende+=`<path d="M${160-r} ${y} C${160-r-4} ${y+14} ${160-r2+6} ${y2-14} ${160-r2+8} ${y2-2} L${160+r2-8} ${y2-2} C${160+r2-6} ${y2-14} ${160+r+4} ${y+14} ${160+r} ${y}Z" fill="url(#cioc)"/>`;
+    for(let k=0;k<7;k++){const t=k/6,xa=160-r+t*2*r,xb=160-r2+8+t*(2*r2-16);righe+=`<path class="flusso" style="animation-delay:-${(k*.13).toFixed(2)}s" d="M${xa.toFixed(1)} ${y+2} Q${((xa+xb)/2+(t-.5)*6).toFixed(1)} ${(y+y2)/2} ${xb.toFixed(1)} ${y2-3}"/>`}
+  });
+  const coppe=piani.map(([y,r])=>`<ellipse cx="160" cy="${y}" rx="${r+3}" ry="${(r/5+2).toFixed(1)}" fill="#e7b84b"/><ellipse cx="160" cy="${y-1}" rx="${r}" ry="${(r/5).toFixed(1)}" fill="#5a2e14"/>`).join("");
+  return`<div class="fonBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una fontana di cioccolato">
+  <defs><linearGradient id="cioc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a230f"/><stop offset=".45" stop-color="#8a4b24"/><stop offset=".55" stop-color="#9c5a2e"/><stop offset="1" stop-color="#4a230f"/></linearGradient></defs>
+  <ellipse cx="160" cy="186" rx="96" ry="10" fill="#00000018"/>
+  <path d="M120 192 L132 176 H188 L200 192Z" fill="#c9952e"/>
+  <ellipse cx="160" cy="177" rx="86" ry="14" fill="#e7b84b"/><ellipse cx="160" cy="176" rx="80" ry="11" fill="#4a230f"/>
+  <rect x="155" y="40" width="10" height="136" rx="4" fill="#d9a63c"/>
+  ${tende}
+  <g class="righe">${righe}</g>
+  ${coppe}
+  <path class="cupola" d="M146 44 Q160 22 174 44Z" fill="#6b3518"/>
+  <g class="spiedo"><path d="M40 120 L118 138" stroke="#d8c1a0" stroke-width="2.5" stroke-linecap="round"/>
+   <g transform="translate(118 138) rotate(13)"><path d="M0 -9 C14 -11 22 -4 22 0 C22 4 14 11 0 9Z" fill="#e0314f"/><path class="intinto" d="M10 -9.5 C17 -9 22 -4 22 0 C22 4 17 9 10 9.5Z" fill="#4a230f"/><path d="M0 -9 L-6 -5 L-2 0 L-6 5 L0 9Z" fill="#3b8f59"/><circle cx="6" cy="-3" r=".9" fill="#ffd36b"/><circle cx="8" cy="3" r=".9" fill="#ffd36b"/></g></g>
+  <g fill="#c8183a">${[0,1,2].map(i=>`<path class="cuoreF" style="animation-delay:${i*1.1}s" transform="translate(${150+(i-1)*24} 20) scale(.55)" d="${H}"/>`).join("")}</g>
   </svg></div>`;
 }
 function rosa(){
