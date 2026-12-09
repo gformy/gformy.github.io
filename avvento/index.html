@@ -129,9 +129,10 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes cuoreCin{0%,45%{opacity:0;translate:0 6px}55%{opacity:1}90%,100%{opacity:0;translate:0 -18px}}
 @keyframes coperchio{0%,60%,100%{rotate:0deg}75%,85%{rotate:-25deg}}
 @media(prefers-reduced-motion:reduce){.raggi,.nuv,.farf,.cin,.coperchio{animation:none}.cuoreCin{animation:none;opacity:1}}
-.fonBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#fff3e4,#3a2418),light-dark(#ffe2cf,#2c171b))}
+.fonBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#eef8ff,#1c2a36),light-dark(#d7eefb,#14202b))}
+.getto .flusso{stroke:#bfe6f8;stroke-width:3;opacity:.9}
 .fonBox svg{display:block;width:100%;height:auto}
-.flusso{fill:none;stroke:#c98a5a;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 12;opacity:.55;animation:scorre .9s linear infinite}
+.flusso{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 12;opacity:.7;animation:scorre .9s linear infinite}
 .cupola{transform-box:fill-box;transform-origin:50% 100%;animation:bolle 1.2s ease-in-out infinite alternate}
 .spiedo{animation:intingi 4s ease-in-out infinite}
 .intinto{opacity:0;animation:copri 4s ease-in-out infinite}
@@ -386,22 +387,20 @@ function fontana(){
   let tende="",righe="";
   piani.forEach(([y,r],i)=>{
     const [y2,r2]=i<2?piani[i+1]:[176,82];
-    tende+=`<path d="M${160-r} ${y} C${160-r-4} ${y+14} ${160-r2+6} ${y2-14} ${160-r2+8} ${y2-2} L${160+r2-8} ${y2-2} C${160+r2-6} ${y2-14} ${160+r+4} ${y+14} ${160+r} ${y}Z" fill="url(#cioc)"/>`;
+    tende+=`<path d="M${160-r} ${y} C${160-r-4} ${y+14} ${160-r2+6} ${y2-14} ${160-r2+8} ${y2-2} L${160+r2-8} ${y2-2} C${160+r2-6} ${y2-14} ${160+r+4} ${y+14} ${160+r} ${y}Z" fill="url(#cioc)" opacity=".8"/>`;
     for(let k=0;k<7;k++){const t=k/6,xa=160-r+t*2*r,xb=160-r2+8+t*(2*r2-16);righe+=`<path class="flusso" style="animation-delay:-${(k*.13).toFixed(2)}s" d="M${xa.toFixed(1)} ${y+2} Q${((xa+xb)/2+(t-.5)*6).toFixed(1)} ${(y+y2)/2} ${xb.toFixed(1)} ${y2-3}"/>`}
   });
-  const coppe=piani.map(([y,r])=>`<ellipse cx="160" cy="${y}" rx="${r+3}" ry="${(r/5+2).toFixed(1)}" fill="#e7b84b"/><ellipse cx="160" cy="${y-1}" rx="${r}" ry="${(r/5).toFixed(1)}" fill="#5a2e14"/>`).join("");
-  return`<div class="fonBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una fontana di cioccolato">
-  <defs><linearGradient id="cioc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a230f"/><stop offset=".45" stop-color="#8a4b24"/><stop offset=".55" stop-color="#9c5a2e"/><stop offset="1" stop-color="#4a230f"/></linearGradient></defs>
+  const coppe=piani.map(([y,r])=>`<ellipse cx="160" cy="${y}" rx="${r+3}" ry="${(r/5+2).toFixed(1)}" fill="#cfc6b8"/><ellipse cx="160" cy="${y-1}" rx="${r}" ry="${(r/5).toFixed(1)}" fill="#7cc4ea"/>`).join("");
+  return`<div class="fonBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una fontana d'acqua">
+  <defs><linearGradient id="cioc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fa3d1"/><stop offset=".45" stop-color="#a9dcf5"/><stop offset=".55" stop-color="#d6f0fb"/><stop offset="1" stop-color="#4fa3d1"/></linearGradient></defs>
   <ellipse cx="160" cy="186" rx="96" ry="10" fill="#00000018"/>
-  <path d="M120 192 L132 176 H188 L200 192Z" fill="#c9952e"/>
-  <ellipse cx="160" cy="177" rx="86" ry="14" fill="#e7b84b"/><ellipse cx="160" cy="176" rx="80" ry="11" fill="#4a230f"/>
-  <rect x="155" y="40" width="10" height="136" rx="4" fill="#d9a63c"/>
+  <path d="M120 192 L132 176 H188 L200 192Z" fill="#b5ab9b"/>
+  <ellipse cx="160" cy="177" rx="86" ry="14" fill="#cfc6b8"/><ellipse cx="160" cy="176" rx="80" ry="11" fill="#5fb3e0"/>
+  <rect x="155" y="40" width="10" height="136" rx="4" fill="#bfb5a5"/>
   ${tende}
   <g class="righe">${righe}</g>
   ${coppe}
-  <path class="cupola" d="M146 44 Q160 22 174 44Z" fill="#6b3518"/>
-  <g class="spiedo"><path d="M40 120 L118 138" stroke="#d8c1a0" stroke-width="2.5" stroke-linecap="round"/>
-   <g transform="translate(118 138) rotate(13)"><path d="M0 -9 C14 -11 22 -4 22 0 C22 4 14 11 0 9Z" fill="#e0314f"/><path class="intinto" d="M10 -9.5 C17 -9 22 -4 22 0 C22 4 17 9 10 9.5Z" fill="#4a230f"/><path d="M0 -9 L-6 -5 L-2 0 L-6 5 L0 9Z" fill="#3b8f59"/><circle cx="6" cy="-3" r=".9" fill="#ffd36b"/><circle cx="8" cy="3" r=".9" fill="#ffd36b"/></g></g>
+  <g class="getto"><path class="flusso" style="animation-delay:-0s" d="M160 42 Q154 10 146 62"/><path class="flusso" style="animation-delay:-0s" d="M160 42 Q166 10 174 62"/><path class="flusso" style="animation-delay:-0.3s" d="M160 42 Q150 0 136 62"/><path class="flusso" style="animation-delay:-0.3s" d="M160 42 Q170 0 184 62"/><path class="flusso" style="animation-delay:-0.6s" d="M160 42 Q158 16 154 62"/><path class="flusso" style="animation-delay:-0.6s" d="M160 42 Q162 16 166 62"/></g>
   <g fill="#c8183a">${[0,1,2].map(i=>`<path class="cuoreF" style="animation-delay:${i*1.1}s" transform="translate(${150+(i-1)*24} 20) scale(.55)" d="${H}"/>`).join("")}</g>
   </svg></div>`;
 }
