@@ -142,6 +142,20 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes intingi{0%,15%,85%,100%{translate:-40px -10px}40%,60%{translate:0 0}}
 @keyframes copri{0%,45%{opacity:0}55%,95%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.flusso,.cupola,.spiedo{animation:none}.intinto{animation:none;opacity:1}.cuoreF{animation:none;opacity:1}}
+.palBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,light-dark(#4a1020,#2a0810),light-dark(#2a0810,#14040a))}
+.palBox svg{display:block;width:100%;height:auto}
+.dondola{transform-origin:160px 0;animation:dondola 1.8s ease-in-out 2 alternate}
+.mezza{transform-box:view-box;transform-origin:160px 144px;animation:.9s 2s cubic-bezier(.3,1.4,.5,1) forwards}
+.mezza.sin{animation-name:apriS}.mezza.des{animation-name:apriD}
+.cuoreP{transform-box:fill-box;transform-origin:center;scale:.6;opacity:0;animation:cuoreP 1s 2.3s cubic-bezier(.3,1.5,.5,1) forwards,batte 1.1s 3.4s ease-in-out infinite}
+.alone{opacity:0;animation:appare .8s 2.2s forwards}
+.scint{transform-box:fill-box;transform-origin:center;opacity:0;animation:brilla 1.6s ease-in-out infinite}
+@keyframes dondola{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes apriS{to{rotate:-32deg}}
+@keyframes apriD{to{rotate:32deg}}
+@keyframes cuoreP{to{opacity:1;scale:1;translate:0 -14px}}
+@keyframes batte{0%,100%{scale:1}50%{scale:1.12}}
+@media(prefers-reduced-motion:reduce){.dondola{animation:none}.mezza.sin{animation:none;rotate:-32deg}.mezza.des{animation:none;rotate:32deg}.cuoreP{animation:none;opacity:1;scale:1;translate:0 -14px}.alone{animation:none;opacity:1}.scint{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -197,7 +211,7 @@ const GIORNI = {
  8:{t:"regalo",h:"Più splendente delle luci",capelli:true,p:["Oggi è l'Immacolata: si accendono le luci di Natale, ma quella che brilla di più resti tu.","Per i tuoi capelli, che adoro accarezzare, un aiutino per essere perfetta in metà tempo."],p2:["Così l'altra metà del tempo la passi con me."]},
  9:{t:"msg",h:"Picnic per due",picnic:true,p:["Una coperta, un cestino, il sole e te: non mi serve altro."],p2:["Amo anche le tue piccole ossessioni: le cose sistemate esattamente a modo tuo, le manie che fai finta di non avere, le fissazioni che mi fanno ridere ogni volta.","Le conosco tutte, e non ne cambierei nemmeno una.","Tanto anch'io ne ho una, fissa da quando ti conosco: sei tu."]},
  10:{t:"regalo",h:"Dolce come te",fontana:true,p:["Dicono che il cioccolato renda felici. Io ho trovato una cosa che funziona meglio: tu."],p2:["Però oggi te lo regalo lo stesso, così sei felice due volte."]},
- 11:{t:"buono",h:"Relax",b:"Vale un massaggio di 20 minuti",s:"Prorogabile a 30 con un bacio"},
+ 11:{t:"regalo",h:"Mi apro alla chiusura",pallina:true},
  12:{t:"msg",h:"Siamo a metà",p:["Mezzo calendario aperto, e io sono ancora fortunatissimo ad averti.","Grazie per la pazienza, per le risate e per tutte le volte che mi fai sentire a casa."]},
  13:{t:"canzone",h:"Santa Lucia",p:["Il giorno più corto dell'anno, secondo la tradizione. Per allungarlo, ecco una canzone."],l:"Perfect, Ed Sheeran",u:"https://www.youtube.com/results?search_query=ed+sheeran+perfect"},
  14:{t:"missione",h:"Missione del giorno",p:["Stasera, dopo cena, telefoni in un cassetto.","Solo noi due, una coperta e quello che ci va di fare."]},
@@ -297,6 +311,7 @@ function apri(n){
   if(g.capelli)h+=capelli();
   if(g.picnic)h+=picnic();
   if(g.fontana)h+=fontana();
+  if(g.pallina)h+=pallina();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -402,6 +417,24 @@ function fontana(){
   ${coppe}
   <g class="getto"><path class="flusso" style="animation-delay:-0s" d="M160 42 Q154 10 146 62"/><path class="flusso" style="animation-delay:-0s" d="M160 42 Q166 10 174 62"/><path class="flusso" style="animation-delay:-0.3s" d="M160 42 Q150 0 136 62"/><path class="flusso" style="animation-delay:-0.3s" d="M160 42 Q170 0 184 62"/><path class="flusso" style="animation-delay:-0.6s" d="M160 42 Q158 16 154 62"/><path class="flusso" style="animation-delay:-0.6s" d="M160 42 Q162 16 166 62"/></g>
   <g fill="#c8183a">${[0,1,2].map(i=>`<path class="cuoreF" style="animation-delay:${i*1.1}s" transform="translate(${150+(i-1)*24} 20) scale(.55)" d="${H}"/>`).join("")}</g>
+  </svg></div>`;
+}
+function pallina(){
+  const H='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+  const deco=`<path d="M118 92 Q160 104 202 92" stroke="#fff3c4" stroke-width="3" fill="none" opacity=".8"/><path d="M118 110 Q160 122 202 110" stroke="#b8862a" stroke-width="3" fill="none"/>${[130,145,160,175,190].map(x=>`<circle cx="${x}" cy="101" r="2.2" fill="#fff3c4"/>`).join("")}`;
+  const meta=(lato,d)=>`<g class="mezza ${lato}"><clipPath id="cl${lato}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#oro)" stroke="#a8761f" stroke-width="1.5"/><g clip-path="url(#cl${lato})">${deco}</g></g>`;
+  const scint=[[110,60],[212,64],[100,120],[222,118],[160,30]].map(([x,y],i)=>`<path class="scint" style="animation-delay:${2.3+i*.12}s" transform="translate(${x} ${y})" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#ffd36b"/>`).join("");
+  return`<div class="palBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una pallina dorata che si apre e libera un cuore">
+  <defs><radialGradient id="oro" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff1b8"/><stop offset=".35" stop-color="#f0c450"/><stop offset="1" stop-color="#a8761f"/></radialGradient>
+  <radialGradient id="alone"><stop offset="0" stop-color="#ff8fab" stop-opacity=".9"/><stop offset="1" stop-color="#ff8fab" stop-opacity="0"/></radialGradient></defs>
+  <g class="dondola">
+   <path d="M160 0 V44" stroke="#e7b84b" stroke-width="2"/>
+   <circle class="alone" cx="160" cy="100" r="46" fill="url(#alone)"/>
+   <path class="cuoreP" transform="translate(141 82) scale(1.6)" d="${H}" fill="#e0314f"/>
+   ${meta("sin","M160 56 A44 44 0 0 0 160 144 Z")}${meta("des","M160 56 A44 44 0 0 1 160 144 Z")}
+   <rect x="150" y="44" width="20" height="14" rx="3" fill="#c9952e"/><path d="M150 50 H170" stroke="#fff3c4" stroke-width="1.5"/>
+  </g>
+  ${scint}
   </svg></div>`;
 }
 function rosa(){
