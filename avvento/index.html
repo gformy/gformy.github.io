@@ -156,6 +156,21 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes cuoreP{to{opacity:1;scale:1;translate:0 -14px}}
 @keyframes batte{0%,100%{scale:1}50%{scale:1.12}}
 @media(prefers-reduced-motion:reduce){.dondola{animation:none}.mezza.sin{animation:none;rotate:-32deg}.mezza.des{animation:none;rotate:32deg}.cuoreP{animation:none;opacity:1;scale:1;translate:0 -14px}.alone{animation:none;opacity:1}.scint{animation:none;opacity:1}}
+.sirBox{margin:6px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px #0d4f7a33}
+.sirBox svg{display:block;width:100%;height:auto}
+.coda{animation:coda 4s ease-in-out infinite;transform-origin:160px 110px}
+.goccia{opacity:0;animation:goccia 4s ease-out infinite}
+.ondaA{animation:onde 4s linear infinite}.ondaB{animation:onde 6s linear infinite reverse}
+.pesce{animation:nuota 11s linear infinite;translate:-30px 0}
+.bolla{animation:bolla 3.5s ease-in infinite;opacity:0}
+.alga{animation:alga 3s ease-in-out infinite alternate}
+@keyframes coda{0%,100%{translate:0 50px;rotate:0deg}25%{translate:0 0;rotate:-6deg}45%{translate:0 0;rotate:8deg}65%{translate:0 50px;rotate:0deg}}
+@keyframes goccia{0%,18%{opacity:0;translate:0 0}24%{opacity:1}40%{opacity:0;translate:var(--dx) var(--dy)}100%{opacity:0}}
+@keyframes onde{to{translate:40px 0}}
+@keyframes nuota{from{translate:-30px 0}to{translate:360px 0}}
+@keyframes bolla{0%{opacity:0;translate:0 0}15%{opacity:.9}100%{opacity:0;translate:0 -80px}}
+@keyframes alga{from{rotate:-6deg}to{rotate:6deg}}
+@media(prefers-reduced-motion:reduce){.coda{animation:none}.goccia,.ondaA,.ondaB,.alga{animation:none}.pesce{animation:none;translate:120px 0}.bolla{animation:none;opacity:.8}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -212,7 +227,7 @@ const GIORNI = {
  9:{t:"msg",h:"Picnic per due",picnic:true,p:["Una coperta, un cestino, il sole e te: non mi serve altro."],p2:["Amo anche le tue piccole ossessioni: le cose sistemate esattamente a modo tuo, le manie che fai finta di non avere, le fissazioni che mi fanno ridere ogni volta.","Le conosco tutte, e non ne cambierei nemmeno una.","Tanto anch'io ne ho una, fissa da quando ti conosco: sei tu."]},
  10:{t:"regalo",h:"Dolce come te",fontana:true,p:["Dicono che il cioccolato renda felici. Io ho trovato una cosa che funziona meglio: tu."],p2:["Però oggi te lo regalo lo stesso, così sei felice due volte."]},
  11:{t:"regalo",h:"Mi apro alla chiusura",pallina:true},
- 12:{t:"msg",h:"Siamo a metà",p:["Mezzo calendario aperto, e io sono ancora fortunatissimo ad averti.","Grazie per la pazienza, per le risate e per tutte le volte che mi fai sentire a casa."]},
+ 12:{t:"regalo",h:"La mia sirena",sirena:true,p:["Il Mar Rosso ha i coralli più belli del mondo, ma non sa ancora cosa lo aspetta."],p2:["Ti ho preso un costume per Sharm, anche se a te basta entrare in acqua per incantare tutto il mare.","I pesci si fermeranno a guardarti, e io farò lo stesso dalla riva.","Le sirene delle leggende incantano con la voce. Tu a me è bastato un sorriso."]},
  13:{t:"canzone",h:"Santa Lucia",p:["Il giorno più corto dell'anno, secondo la tradizione. Per allungarlo, ecco una canzone."],l:"Perfect, Ed Sheeran",u:"https://www.youtube.com/results?search_query=ed+sheeran+perfect"},
  14:{t:"missione",h:"Missione del giorno",p:["Stasera, dopo cena, telefoni in un cassetto.","Solo noi due, una coperta e quello che ci va di fare."]},
  15:{t:"buono",h:"Chef per una sera",b:"Vale una cena cucinata da me",s:"Menu a tua scelta, i piatti li lavo io"},
@@ -312,6 +327,7 @@ function apri(n){
   if(g.picnic)h+=picnic();
   if(g.fontana)h+=fontana();
   if(g.pallina)h+=pallina();
+  if(g.sirena)h+=sirena();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -435,6 +451,36 @@ function pallina(){
    <rect x="150" y="44" width="20" height="14" rx="3" fill="#c9952e"/><path d="M150 50 H170" stroke="#fff3c4" stroke-width="1.5"/>
   </g>
   ${scint}
+  </svg></div>`;
+}
+function sirena(){
+  const onda=y=>`M-40 ${y} q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V200 H-40Z`;
+  const bolle=[60,95,210,250,280].map((x,i)=>`<circle class="bolla" style="animation-delay:${i*.7}s" cx="${x}" cy="180" r="${2+i%3}" fill="none" stroke="#e6fbff" stroke-width="1.2"/>`).join("");
+  const pesce=(y,col,d,dl)=>`<g class="pesce" style="animation-duration:${d}s;animation-delay:${dl}s"><g transform="translate(0 ${y})"><ellipse cx="0" cy="0" rx="9" ry="5" fill="${col}"/><path d="M-8 0 L-15 -5 L-15 5Z" fill="${col}"/><circle cx="4" cy="-1" r="1.2" fill="#123"/></g></g>`;
+  const gocce=[[-14,-6],[-6,-14],[6,-14],[14,-6]].map(([dx,dy],i)=>`<circle class="goccia" style="--dx:${dx}px;--dy:${dy}px" cx="160" cy="98" r="2.4" fill="#e6fbff"/>`).join("");
+  return`<div class="sirBox"><svg viewBox="0 0 320 190" role="img" aria-label="Una coda di sirena che esce dal mare al tramonto">
+  <defs><linearGradient id="scielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ffd3a5"/></linearGradient>
+  <linearGradient id="smare" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ec4d6"/><stop offset=".5" stop-color="#1a8fb5"/><stop offset="1" stop-color="#0d4f7a"/></linearGradient>
+  <linearGradient id="coda" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0f8f8a"/><stop offset=".6" stop-color="#3fd2c0"/><stop offset="1" stop-color="#b7f5e8"/></linearGradient>
+  <pattern id="squame" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 q4 -6 8 0" fill="none" stroke="#ffffff66" stroke-width="1"/></pattern></defs>
+  <rect width="320" height="190" fill="url(#scielo)"/>
+  <circle cx="250" cy="92" r="26" fill="#fff0b3"/>
+  <g class="coda"><g transform="translate(160 100)">
+   <path d="M-11 6 C-14 -18 -8 -36 0 -46 C8 -36 14 -18 11 6Z" fill="url(#coda)"/>
+   <path d="M-11 6 C-14 -18 -8 -36 0 -46 C8 -36 14 -18 11 6Z" fill="url(#squame)"/>
+   <path d="M0 -44 C-8 -56 -26 -62 -34 -58 C-24 -54 -12 -46 -2 -40Z" fill="#3fd2c0" stroke="#0f8f8a"/>
+   <path d="M0 -44 C8 -56 26 -62 34 -58 C24 -54 12 -46 2 -40Z" fill="#3fd2c0" stroke="#0f8f8a"/>
+  </g></g>
+  ${gocce}
+  <g class="ondaA"><path d="${onda(98)}" fill="url(#smare)"/></g>
+  <g class="ondaB"><path d="${onda(102)}" fill="#1a8fb5" opacity=".55"/></g>
+  <path d="M0 102 H320" stroke="#fff" stroke-width="1" opacity=".0"/>
+  ${pesce(140,"#ffb347",11,0)}${pesce(160,"#ff6f91",14,3)}${pesce(124,"#ffe066",9,6)}
+  ${bolle}
+  <g class="alga" style="transform-origin:30px 190px"><path d="M30 190 C22 170 38 160 28 140 C22 128 34 120 30 110" stroke="#2f8a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <g class="alga" style="transform-origin:296px 190px;animation-delay:-1s"><path d="M296 190 C304 172 288 160 298 146 C304 136 292 128 296 120" stroke="#2f8a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <path d="M60 190 V172 M60 176 l-10 -10 M60 180 l10 -12 M50 166 v-6 M70 168 v-7" stroke="#ff7b54" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M250 190 V170 M250 178 l-12 -8 M250 174 l10 -12 M238 170 v-6" stroke="#ff9ec1" stroke-width="5" stroke-linecap="round" fill="none"/>
   </svg></div>`;
 }
 function rosa(){
