@@ -171,6 +171,15 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes bolla{0%{opacity:0;translate:0 0}15%{opacity:.9}100%{opacity:0;translate:0 -80px}}
 @keyframes alga{from{rotate:-6deg}to{rotate:6deg}}
 @media(prefers-reduced-motion:reduce){.coda{animation:none}.goccia,.ondaA,.ondaB,.alga{animation:none}.pesce{animation:none;translate:120px 0}.bolla{animation:none;opacity:.8}}
+.aragBox{margin:6px 0 14px;border-radius:18px;overflow:hidden}
+.aragBox svg{display:block;width:100%;height:auto}
+.arag{animation:bob 1.6s ease-in-out infinite alternate}
+.chela{transform-box:view-box;transform-origin:22px 112px;animation:chela 3s ease-in-out infinite}
+.cuoreA{transform-box:fill-box;transform-origin:center;opacity:0;animation:cuoreA 3s ease-in-out infinite}
+@keyframes bob{to{translate:0 -4px}}
+@keyframes chela{0%,100%{rotate:-25deg}35%,75%{rotate:0deg}}
+@keyframes cuoreA{0%,35%{opacity:0;scale:.3}50%{opacity:1;scale:1.15}75%{opacity:1;scale:1}100%{opacity:0;scale:1;translate:0 -10px}}
+@media(prefers-reduced-motion:reduce){.arag,.chela{animation:none}.cuoreA{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -228,7 +237,7 @@ const GIORNI = {
  10:{t:"regalo",h:"Dolce come te",fontana:true,p:["Dicono che il cioccolato renda felici. Io ho trovato una cosa che funziona meglio: tu."],p2:["Però oggi te lo regalo lo stesso, così sei felice due volte."]},
  11:{t:"regalo",h:"Mi apro alla chiusura",pallina:true},
  12:{t:"regalo",h:"La mia sirena",sirena:true,p:["Il Mar Rosso ha i coralli più belli del mondo, ma non sa ancora cosa lo aspetta."],p2:["Ti ho preso un costume per Sharm, anche se a te basta entrare in acqua per incantare tutto il mare.","I pesci si fermeranno a guardarti, e io farò lo stesso dalla riva.","Le sirene delle leggende incantano con la voce. Tu a me è bastato un sorriso."]},
- 13:{t:"canzone",h:"Santa Lucia",p:["Il giorno più corto dell'anno, secondo la tradizione. Per allungarlo, ecco una canzone."],l:"Perfect, Ed Sheeran",u:"https://www.youtube.com/results?search_query=ed+sheeran+perfect"},
+ 13:{t:"regalo",h:"Sei la mia aragosta",aragoste:true,p:["Dicono che le aragoste si innamorino una volta sola e restino insieme per tutta la vita."],p2:["Tu sei la mia. E da oggi ti porti in tasca anche i tuoi amici preferiti: una cover di Friends, per sorridere ogni volta che prendi il telefono.","PS: prometto che non diremo mai di essere stati in pausa."]},
  14:{t:"missione",h:"Missione del giorno",p:["Stasera, dopo cena, telefoni in un cassetto.","Solo noi due, una coperta e quello che ci va di fare."]},
  15:{t:"buono",h:"Chef per una sera",b:"Vale una cena cucinata da me",s:"Menu a tua scelta, i piatti li lavo io"},
  16:{t:"msg",h:"Una cosa che non ti dico abbastanza",p:["Grazie.","Per le piccole cose che fai senza che nessuno te lo chieda. Le vedo tutte."]},
@@ -328,6 +337,7 @@ function apri(n){
   if(g.fontana)h+=fontana();
   if(g.pallina)h+=pallina();
   if(g.sirena)h+=sirena();
+  if(g.aragoste)h+=aragoste();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -481,6 +491,29 @@ function sirena(){
   <g class="alga" style="transform-origin:296px 190px;animation-delay:-1s"><path d="M296 190 C304 172 288 160 298 146 C304 136 292 128 296 120" stroke="#2f8a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
   <path d="M60 190 V172 M60 176 l-10 -10 M60 180 l10 -12 M50 166 v-6 M70 168 v-7" stroke="#ff7b54" stroke-width="5" stroke-linecap="round" fill="none"/>
   <path d="M250 190 V170 M250 178 l-12 -8 M250 174 l10 -12 M238 170 v-6" stroke="#ff9ec1" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </svg></div>`;
+}
+function aragoste(){
+  const H='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+  const ar=(x,f,c1,c2,d)=>`<g transform="translate(${x} 0) scale(${f} 1)"><g class="arag" style="animation-delay:${d}s">
+   ${[0,1,2,3].map(i=>`<ellipse cx="${-30-i*11}" cy="${128+i*2}" rx="9" ry="${11-i}" fill="${i%2?c2:c1}"/>`).join("")}
+   <path d="M-74 132 l-12 -10 l2 22z" fill="${c1}"/>
+   <ellipse cx="0" cy="118" rx="26" ry="18" fill="${c1}"/>
+   <path d="M-10 132 l-6 16 M0 134 l-2 16 M10 132 l2 16" stroke="${c2}" stroke-width="3" stroke-linecap="round"/>
+   <path d="M8 102 l4 -16 M18 104 l10 -14" stroke="${c2}" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="12" cy="84" r="5" fill="#fff"/><circle cx="13" cy="84" r="2.4" fill="#2a1418"/>
+   <circle cx="29" cy="88" r="5" fill="#fff"/><circle cx="30" cy="88" r="2.4" fill="#2a1418"/>
+   <path d="M12 80 q-14 -30 -40 -40 M29 84 q4 -36 -10 -54" stroke="${c2}" stroke-width="1.6" fill="none"/>
+   <ellipse cx="22" cy="118" rx="4" ry="2.5" fill="#ff9ab0"/>
+   <g class="chela" style="animation-delay:${d}s"><path d="M22 112 Q40 104 46 92" stroke="${c1}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M44 94 C52 72 74 74 74 86 L60 88 L72 96 C66 106 50 106 44 94Z" fill="${c1}" stroke="${c2}" stroke-width="1.5"/></g>
+  </g></g>`;
+  return`<div class="aragBox"><svg viewBox="0 0 320 180" role="img" aria-label="Due aragoste che si tengono per le chele">
+  <rect width="320" height="180" fill="url(#sabbia)"/>
+  <defs><linearGradient id="sabbia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8f5"/><stop offset=".72" stop-color="#e6f6fb"/><stop offset=".73" stop-color="#f4dcae"/><stop offset="1" stop-color="#e9c88c"/></linearGradient></defs>
+  ${ar(104,1,"#e0314f","#9e0c27",0)}${ar(216,-1,"#ff6b6b","#b3112f",.15)}
+  <path class="cuoreA" transform="translate(148 30) scale(1)" d="${H}" fill="#c8183a"/>
+  ${[0,1,2].map(i=>`<circle class="bolla" style="animation-delay:${i*1.1}s" cx="${60+i*100}" cy="150" r="3" fill="none" stroke="#fff" stroke-width="1.2"/>`).join("")}
   </svg></div>`;
 }
 function rosa(){
