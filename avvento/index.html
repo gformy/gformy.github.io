@@ -221,6 +221,15 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes esce{to{translate:0 -80px}}
 @keyframes cade{from{translate:0 0;rotate:0deg}50%{translate:20px 110px;rotate:30deg}to{translate:-10px 240px;rotate:-10deg}}
 @media(prefers-reduced-motion:reduce){.busta,.piuma,.stella{animation:none}.lembo{animation:none;transform:scaleY(-1)}.sigillo{animation:none;opacity:0}.biglietto{animation:none;translate:0 -80px}}
+.staBox{margin:6px 0 14px;border-radius:18px;overflow:hidden}
+.staBox svg{display:block;width:100%;height:auto}
+.contorno{stroke-dasharray:330;stroke-dashoffset:330;filter:drop-shadow(0 0 6px #ffe9a8);animation:striscia 1.4s .3s ease-in-out forwards,svanisce .8s 3s forwards}
+.porta{opacity:0;transform-box:fill-box;transform-origin:0 50%;animation:appare .6s 1.6s forwards,spalanca 1s 2.4s ease-in-out forwards}
+.vano{opacity:0;animation:appare .3s 1.7s forwards}
+.coperchio2{transform-box:fill-box;transform-origin:0 100%;animation:coperchio 3s 3.2s ease-in-out infinite}
+.scint2{transform-box:fill-box;transform-origin:center;opacity:0;animation:brilla 1.6s ease-in-out infinite}
+@keyframes spalanca{to{transform:scaleX(.12) skewY(-10deg)}}
+@media(prefers-reduced-motion:reduce){.contorno{animation:none;opacity:0}.porta{animation:none;opacity:1;transform:scaleX(.12) skewY(-10deg)}.vano{animation:none;opacity:1}.coperchio2{animation:none}.scint2{animation:none;opacity:1}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -281,7 +290,7 @@ const GIORNI = {
  13:{t:"regalo",h:"Sei la mia aragosta",aragoste:true,p:["Dicono che le aragoste si innamorino una volta sola e restino insieme per tutta la vita."],p2:["Tu sei la mia. E oggi c'è un piccolo regalo che ti terrà compagnia ogni giorno, insieme ai tuoi amici preferiti."]},
  14:{t:"gioco",h:"Salazar Serpeverde",serpe:true,p:["Davanti a te c'è il muro di pietra dei sotterranei. Per entrare nei dormitori di Serpeverde serve la parola d'ordine."]},
  15:{t:"regalo",h:"Posta speciale",lettera:true,p:["Stanotte è arrivata una consegna per te. Il postino ha le ali bianche, viaggia col buio e non sbaglia mai indirizzo."],p2:["Dentro c'è qualcosa che ti porterà un soffio di calore tutte le mattine. Il resto lo scopri aprendo il pacco."]},
- 16:{t:"msg",h:"Una cosa che non ti dico abbastanza",p:["Grazie.","Per le piccole cose che fai senza che nessuno te lo chieda. Le vedo tutte."]},
+ 16:{t:"regalo",h:"La stanza che appare quando serve",stanza:true,p:["C'è una stanza che compare solo quando ne hai davvero bisogno, e dentro trovi sempre quello che cerchi."],p2:["Oggi ne ho una piccola per te: un posto segreto dove custodire le tue cose più preziose.","Un po' come te: sei apparsa quando avevo più bisogno di qualcuno, e con te ho trovato tutto quello che cercavo."]},
  17:{t:"domanda",h:"Quiz",p:["Se potessi portarti ovunque domani, dove andremmo?"],a:"Dimmelo tu stasera. Prometto di prenderne nota per davvero."},
  18:{t:"buono",h:"Coccole",b:"Vale un abbraccio lungo un minuto",s:"Riscattabile su richiesta, anche più volte al giorno"},
  19:{t:"regalo",h:"Caccia al tesoro",p:["Oggi c'è qualcosa di vero da trovare.","Indizio: controlla la tasca del tuo cappotto."]},
@@ -381,6 +390,7 @@ function apri(n){
   if(g.aragoste)h+=aragoste();
   if(g.serpe)h+=serpeHTML();
   if(g.lettera)h+=lettera();
+  if(g.stanza)h+=stanza();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -623,6 +633,24 @@ function lettera(){
    <path class="lembo" d="M0 22 L60 64 L120 22Z" fill="#ead2b4" stroke="#d8c1a0"/>
    <g class="sigillo"><circle cx="60" cy="60" r="11" fill="#b3112f"/><path transform="translate(54 54) scale(.5)" d="${H}" fill="#ff8fab"/></g>
   </g></g>
+  </svg></div>`;
+}
+function stanza(){
+  const sc=[[132,70],[190,64],[160,40],[120,120],[202,118]].map(([x,y],i)=>`<path class="scint2" style="animation-delay:${3.2+i*.25}s" transform="translate(${x} ${y})" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8Z" fill="#ffe9a8"/>`).join("");
+  return`<div class="staBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una porta che compare su un muro e si apre su una luce dorata">
+  <defs><pattern id="mattoni" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#6b6259"/><path d="M0 0 H40 M0 10 H40 M10 0 V10 M30 10 V20" stroke="#4e463f" stroke-width="2"/></pattern>
+  <radialGradient id="luceD" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#e7b84b"/><stop offset="1" stop-color="#8a5a1a"/></radialGradient>
+  <linearGradient id="legno" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a24"/><stop offset="1" stop-color="#5a3518"/></linearGradient></defs>
+  <rect width="320" height="200" fill="url(#mattoni)"/>
+  <rect width="320" height="200" fill="#0004"/>
+  <rect y="186" width="320" height="14" fill="#3a332d"/>
+  <g class="vano"><path d="M122 186 V86 A38 38 0 0 1 198 86 V186Z" fill="url(#luceD)"/>
+   <g transform="translate(160 160)"><rect x="-22" y="0" width="44" height="22" rx="4" fill="#c8183a"/><path class="coperchio2" d="M-24 0 H24 V-10 Q0 -18 -24 -10Z" fill="#e0314f" stroke="#9e0c27"/><circle cx="0" cy="8" r="3" fill="#ffd36b"/></g>
+   ${sc}</g>
+  <g class="porta"><path d="M122 186 V86 A38 38 0 0 1 198 86 V186Z" fill="url(#legno)" stroke="#3b230f" stroke-width="2"/>
+   <path d="M136 180 V96 M160 180 V58 M184 180 V96" stroke="#4a2a12" stroke-width="2"/>
+   <circle cx="188" cy="140" r="4" fill="#e7b84b"/></g>
+  <path class="contorno" d="M122 186 V86 A38 38 0 0 1 198 86 V186" stroke="#ffe9a8" stroke-width="3" fill="none" stroke-linecap="round"/>
   </svg></div>`;
 }
 function rosa(){
