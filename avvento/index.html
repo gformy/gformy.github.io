@@ -206,6 +206,21 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 .pwRow .btn{margin:0;background:#1f6b3e}
 .vinto{display:none}.vinto.show{display:block;animation:pop .5s}
 @media(prefers-reduced-motion:reduce){.muro{transition:none}.serBox.aperto .corpoS{animation:none;stroke-dashoffset:0}.serBox.aperto .testaS{animation:none;opacity:1}.lingua{animation:none}}
+.letBox{margin:6px 0 14px;border-radius:18px;overflow:hidden}
+.letBox svg{display:block;width:100%;height:auto}
+.busta{animation:arriva 1.8s cubic-bezier(.3,.9,.4,1) both,ondeggia 3s 1.8s ease-in-out infinite alternate}
+.lembo{transform-box:fill-box;transform-origin:50% 0;animation:lembo .7s 2s ease-in-out forwards}
+.sigillo{animation:svanisce .3s 1.9s forwards}
+@keyframes svanisce{to{opacity:0}}
+.biglietto{animation:esce .9s 2.6s cubic-bezier(.3,1.4,.5,1) forwards}
+.piuma{animation:cade 8s linear infinite}
+.stella{animation:brilla 2.4s ease-in-out infinite}
+@keyframes arriva{from{translate:-160px -120px;rotate:-25deg}to{translate:0 0;rotate:0deg}}
+@keyframes ondeggia{to{translate:0 -6px}}
+@keyframes lembo{to{transform:scaleY(-1)}}
+@keyframes esce{to{translate:0 -80px}}
+@keyframes cade{from{translate:0 0;rotate:0deg}50%{translate:20px 110px;rotate:30deg}to{translate:-10px 240px;rotate:-10deg}}
+@media(prefers-reduced-motion:reduce){.busta,.piuma,.stella{animation:none}.lembo{animation:none;transform:scaleY(-1)}.sigillo{animation:none;opacity:0}.biglietto{animation:none;translate:0 -80px}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -265,7 +280,7 @@ const GIORNI = {
  12:{t:"regalo",h:"La mia sirena",sirena:true,p:["Il Mar Rosso ha i coralli più belli del mondo, ma non sa ancora cosa lo aspetta."],p2:["Ti ho preso un costume per Sharm, anche se a te basta entrare in acqua per incantare tutto il mare.","I pesci si fermeranno a guardarti, e io farò lo stesso dalla riva.","Le sirene delle leggende incantano con la voce. Tu a me è bastato un sorriso."]},
  13:{t:"regalo",h:"Sei la mia aragosta",aragoste:true,p:["Dicono che le aragoste si innamorino una volta sola e restino insieme per tutta la vita."],p2:["Tu sei la mia. E oggi c'è un piccolo regalo che ti terrà compagnia ogni giorno, insieme ai tuoi amici preferiti."]},
  14:{t:"gioco",h:"Salazar Serpeverde",serpe:true,p:["Davanti a te c'è il muro di pietra dei sotterranei. Per entrare nei dormitori di Serpeverde serve la parola d'ordine."]},
- 15:{t:"buono",h:"Chef per una sera",b:"Vale una cena cucinata da me",s:"Menu a tua scelta, i piatti li lavo io"},
+ 15:{t:"regalo",h:"Posta speciale",lettera:true,p:["Stanotte è arrivata una consegna per te. Il postino ha le ali bianche, viaggia col buio e non sbaglia mai indirizzo."],p2:["Dentro c'è qualcosa che ti porterà un soffio di calore tutte le mattine. Il resto lo scopri aprendo il pacco."]},
  16:{t:"msg",h:"Una cosa che non ti dico abbastanza",p:["Grazie.","Per le piccole cose che fai senza che nessuno te lo chieda. Le vedo tutte."]},
  17:{t:"domanda",h:"Quiz",p:["Se potessi portarti ovunque domani, dove andremmo?"],a:"Dimmelo tu stasera. Prometto di prenderne nota per davvero."},
  18:{t:"buono",h:"Coccole",b:"Vale un abbraccio lungo un minuto",s:"Riscattabile su richiesta, anche più volte al giorno"},
@@ -365,6 +380,7 @@ function apri(n){
   if(g.sirena)h+=sirena();
   if(g.aragoste)h+=aragoste();
   if(g.serpe)h+=serpeHTML();
+  if(g.lettera)h+=lettera();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -589,6 +605,25 @@ function serpeGioco(){
       inp.select();
     }
   });
+}
+function lettera(){
+  const H='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+  const piuma=(x,d,dl,r)=>`<g class="piuma" style="animation-duration:${d}s;animation-delay:${dl}s"><g transform="translate(${x} -20) rotate(${r})"><path d="M0 0 C6 6 8 18 0 30 C-8 18 -6 6 0 0Z" fill="#fff" stroke="#d9e2ec" stroke-width="1"/><path d="M0 4 V34" stroke="#c3ccd6" stroke-width="1"/></g></g>`;
+  const stelle=[[30,30],[80,60],[270,24],[240,70],[300,110],[20,120]].map(([x,y],i)=>`<circle class="stella" style="animation-delay:${i*.4}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("");
+  return`<div class="letBox"><svg viewBox="0 0 320 200" role="img" aria-label="Una lettera che arriva di notte tra piume bianche">
+  <defs><linearGradient id="notte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2340"/><stop offset="1" stop-color="#3b2f5c"/></linearGradient></defs>
+  <rect width="320" height="200" fill="url(#notte)"/>
+  <circle cx="262" cy="46" r="20" fill="#fff6d6"/><circle cx="270" cy="40" r="18" fill="#232a4a"/>
+  ${stelle}
+  ${piuma(60,7,0,-20)}${piuma(250,8,1.5,25)}${piuma(150,9,3,10)}
+  <g class="busta"><g transform="translate(100 96)">
+   <g class="biglietto"><rect x="12" y="26" width="96" height="62" rx="4" fill="#fffaf0"/><path transform="translate(49 29) scale(.9)" d="${H}" fill="#e0314f"/></g>
+   <rect x="0" y="20" width="120" height="74" rx="6" fill="#f3e3cf" stroke="#d8c1a0"/>
+   <path d="M0 94 L60 54 L120 94" fill="#ead6bc" stroke="#d8c1a0"/>
+   <path class="lembo" d="M0 22 L60 64 L120 22Z" fill="#ead2b4" stroke="#d8c1a0"/>
+   <g class="sigillo"><circle cx="60" cy="60" r="11" fill="#b3112f"/><path transform="translate(54 54) scale(.5)" d="${H}" fill="#ff8fab"/></g>
+  </g></g>
+  </svg></div>`;
 }
 function rosa(){
   const strato=(n,off,rx,ry,col,rot0,d)=>Array.from({length:n},(_,i)=>{const a=rot0+i*360/n;return`<g transform="rotate(${a})"><ellipse class="pet" style="animation-delay:${d+i*.06}s" cx="0" cy="${-off}" rx="${rx}" ry="${ry}" fill="${col}" stroke="#6e0718" stroke-width="1.2"/></g>`}).join("");
