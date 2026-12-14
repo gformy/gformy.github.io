@@ -230,6 +230,46 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 .scint2{transform-box:fill-box;transform-origin:center;opacity:0;animation:brilla 1.6s ease-in-out infinite}
 @keyframes spalanca{to{transform:scaleX(.12) skewY(-10deg)}}
 @media(prefers-reduced-motion:reduce){.contorno{animation:none;opacity:0}.porta{animation:none;opacity:1;transform:scaleX(.12) skewY(-10deg)}.vano{animation:none;opacity:1}.coperchio2{animation:none}.scint2{animation:none;opacity:1}}
+.anBox{margin:6px 0 14px;border-radius:18px;overflow:hidden}
+.anBox svg{display:block;width:100%;height:auto}
+.cz-oscilla{transform-origin:0 0;animation:cz-oscilla 2.2s ease-in-out infinite alternate}
+.cz-neve{animation:cz-neve 5s linear infinite}
+.cz-cuore{opacity:0;transform-box:fill-box;animation:cz-cuore 3.6s ease-out infinite}
+@keyframes cz-oscilla{from{rotate:-6deg}to{rotate:6deg}}
+@keyframes cz-neve{to{translate:10px 190px}}
+@keyframes cz-cuore{0%{opacity:0;translate:0 0}25%{opacity:1}100%{opacity:0;translate:0 -50px}}
+.te-sx{animation:te-sx 1.6s .5s cubic-bezier(.6,0,.3,1) forwards}.te-dx{animation:te-dx 1.6s .5s cubic-bezier(.6,0,.3,1) forwards}
+.te-faro{opacity:0;animation:appare .8s 1.4s forwards}
+.te-bigl{opacity:0;transform-box:fill-box;transform-origin:center;animation:te-bigl .8s 1.8s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes te-sx{to{transform:scaleX(.13)}}
+@keyframes te-dx{to{transform:scaleX(.13)}}
+.te-dx{transform-origin:320px 0;transform-box:view-box}.te-sx{transform-origin:0 0;transform-box:view-box}
+@keyframes te-bigl{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+.ad-attacca{opacity:0;transform-box:fill-box;transform-origin:center;animation:ad-attacca .45s cubic-bezier(.3,1.3,.5,1) forwards;filter:drop-shadow(0 2px 2px #0003)}
+@keyframes ad-attacca{from{opacity:0;scale:2.2;rotate:-25deg;filter:drop-shadow(0 14px 10px #0004)}to{opacity:1;scale:1;rotate:0deg}}
+.or-spunta{animation:or-spunta 4s ease-in-out infinite}
+.or-zampa{transform-box:fill-box;transform-origin:50% 100%;animation:or-zampa .5s ease-in-out infinite alternate}
+.or-vapore path{stroke-dasharray:50;animation:or-vapore 2.4s linear infinite;opacity:.8}
+@keyframes or-spunta{0%,100%{translate:-40px 0}25%,75%{translate:0 0}}
+@keyframes or-zampa{from{rotate:-20deg}to{rotate:20deg}}
+@keyframes or-vapore{from{stroke-dashoffset:50;opacity:0}30%{opacity:.8}to{stroke-dashoffset:-50;opacity:0}}
+.co-catena{animation:co-catena 1.4s .2s ease-out both}
+.co-ciondolo{transform-origin:160px 122px;animation:co-dondola 2.6s ease-in-out infinite alternate}
+.co-luccica{animation:co-luccica 2.6s 1s ease-in-out infinite}
+@keyframes co-catena{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
+@keyframes co-dondola{from{rotate:-8deg}to{rotate:8deg}}
+@keyframes co-luccica{0%{translate:-40px 0}60%,100%{translate:90px 0}}
+.to-dondola{transform-origin:160px 26px;animation:co-dondola 2.4s ease-in-out infinite alternate}
+.to-chiave{transform-origin:176px 30px;animation:co-dondola 2s .3s ease-in-out infinite alternate-reverse}
+.to-fiamma{transform-box:fill-box;transform-origin:50% 100%;animation:to-fiamma .4s ease-in-out infinite alternate}
+@keyframes to-fiamma{from{scale:1 1}to{scale:.8 1.2}}
+.vo-nuv{animation:vo-nuv linear infinite}
+.vo-aereo{animation:vo-aereo 3s ease-in-out infinite alternate}
+.vo-z{opacity:0;animation:vo-z 2.4s ease-out infinite}
+@keyframes vo-nuv{from{translate:340px 0}to{translate:-90px 0}}
+@keyframes vo-aereo{from{translate:0 -4px;rotate:-1deg}to{translate:0 4px;rotate:1deg}}
+@keyframes vo-z{0%{opacity:0;translate:0 0}20%{opacity:1}100%{opacity:0;translate:18px -40px}}
+@media(prefers-reduced-motion:reduce){.anBox *{animation:none!important;opacity:1!important}.te-sx,.te-dx{transform:scaleX(.15)}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -291,13 +331,13 @@ const GIORNI = {
  14:{t:"gioco",h:"Salazar Serpeverde",serpe:true,p:["Davanti a te c'è il muro di pietra dei sotterranei. Per entrare nei dormitori di Serpeverde serve la parola d'ordine."]},
  15:{t:"regalo",h:"Posta speciale",lettera:true,p:["Stanotte è arrivata una consegna per te. Il postino ha le ali bianche, viaggia col buio e non sbaglia mai indirizzo."],p2:["Dentro c'è qualcosa che ti porterà un soffio di calore tutte le mattine. Il resto lo scopri aprendo il pacco."]},
  16:{t:"regalo",h:"La stanza che appare quando serve",stanza:true,p:["C'è una stanza che compare solo quando ne hai davvero bisogno, e dentro trovi sempre quello che cerchi."],p2:["Oggi ne ho una piccola per te: un posto segreto dove custodire le tue cose più preziose.","Un po' come te: sei apparsa quando avevo più bisogno di qualcuno, e con te ho trovato tutto quello che cercavo."]},
- 17:{t:"domanda",h:"Quiz",p:["Se potessi portarti ovunque domani, dove andremmo?"],a:"Dimmelo tu stasera. Prometto di prenderne nota per davvero."},
- 18:{t:"buono",h:"Coccole",b:"Vale un abbraccio lungo un minuto",s:"Riscattabile su richiesta, anche più volte al giorno"},
- 19:{t:"regalo",h:"Caccia al tesoro",p:["Oggi c'è qualcosa di vero da trovare.","Indizio: controlla la tasca del tuo cappotto."]},
- 20:{t:"buono",h:"Luci di Natale",b:"Vale una passeggiata in centro tra le luci",s:"Con caldarroste incluse"},
- 21:{t:"canzone",h:"Ultima canzone dell'Avvento",p:["Questa è per ballare in cucina, anche se nessuno dei due sa ballare."],l:"Last Christmas, Wham!",u:"https://www.youtube.com/results?search_query=last+christmas+wham"},
- 22:{t:"missione",h:"Missione del giorno",p:["Scrivi su un foglietto un desiderio per il nuovo anno, piegalo e tienilo.","Io farò lo stesso. Li apriamo insieme a Capodanno."]},
- 23:{t:"msg",h:"Domani è la vigilia",p:["Ventitré sportelli aperti. Ne manca uno solo.","Il più bello però me l'hai già fatto tu, il giorno in cui hai detto di sì."]},
+ 17:{t:"regalo",h:"Piedi al caldo",calzini:true,p:["Lo so: d'inverno i tuoi piedi diventano due ghiaccioli. E indovina dove finiscono sempre? Esatto, su di me."],p2:["Oggi ti porto un aiuto, e non arriva da solo: con lui tornano a trovarti i tuoi amici preferiti.","Così il divano resta caldo, i tuoi piedi pure, e io smetto di saltare dal freddo."]},
+ 18:{t:"regalo",h:"Stasera si va a teatro",teatro:true,p:["Oggi niente pacchetti da scartare: stasera ti porto fuori."],li:["Spettacolo: Da Quei Ragazzi","Venerdì 18 dicembre, ore 20:30","Nuovo Teatro Orione, Roma","Galleria, fila C, posti 6 e 8"],p2:["Mettiti carina (anche se lo sei sempre): si esce!"]},
+ 19:{t:"regalo",h:"Biondo platino",adesivi:true,p:["C'è un certo biondo di Serpeverde che ti fa battere il cuore. Tranquilla, non sono geloso… quasi."],p2:["Oggi te lo porto in una versione che puoi mettere dove vuoi.","Basta che il posto più importante resti il mio."]},
+ 20:{t:"regalo",h:"Un amico per il tuo caffè",orsetto:true,p:["Ogni mattina il primo caffè lo bevi tu, ma oggi qualcuno vuole farti compagnia."],p2:["È morbido, tenerissimo e ti aspetta a ogni colazione.","Un po' come me, ma senza chiedere altri cinque minuti di sonno."]},
+ 21:{t:"regalo",h:"Vicino al cuore",collana:true,p:["Ci sono cose che si tengono in tasca, altre in un cassetto. Questa invece va tenuta vicino al cuore."],p2:["Così, ogni volta che la sfiori, ricordati che io sono lì, sempre un po' con te."]},
+ 22:{t:"regalo",h:"Una fetta di magia",torta:true,p:["La torta più famosa del mondo magico l'ha portata un gigante buono, con le scritte un po' storte."],p2:["La tua è più piccola, non si mangia e non fa ingrassare, ma ti accompagnerà ogni volta che torni a casa."]},
+ 23:{t:"regalo",h:"Sogni d'oro in volo",volo:true,p:["Manca poco: tra un po' si parte per Sharm, e la mia sirena torna al mare."],p2:["Per il viaggio ho pensato a tutto, anche ai tuoi pisolini in aereo, con un tocco di magia.","Tu dormi pure: al finestrino ci penso io."]},
  24:{t:"regalo",h:"Il gran finale",p:["Buona vigilia, "+NOME+".","Il tuo regalo ti aspetta. Chiudi gli occhi, contami fino a dieci e chiamami."]}
 };
 const ORDINE=[7,15,2,24,19,11,4,22,13,1,18,9,21,6,16,3,12,20,8,14,23,5,10,17];
@@ -391,6 +431,13 @@ function apri(n){
   if(g.serpe)h+=serpeHTML();
   if(g.lettera)h+=lettera();
   if(g.stanza)h+=stanza();
+  if(g.calzini)h+=calzini();
+  if(g.teatro)h+=teatro();
+  if(g.adesivi)h+=adesivi();
+  if(g.orsetto)h+=orsetto();
+  if(g.collana)h+=collana();
+  if(g.torta)h+=torta();
+  if(g.volo)h+=volo();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -651,6 +698,119 @@ function stanza(){
    <path d="M136 180 V96 M160 180 V58 M184 180 V96" stroke="#4a2a12" stroke-width="2"/>
    <circle cx="188" cy="140" r="4" fill="#e7b84b"/></g>
   <path class="contorno" d="M122 186 V86 A38 38 0 0 1 198 86 V186" stroke="#ffe9a8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg></div>`;
+}
+const CUORE='M12 21s-7.5-4.6-10-9.3C.3 8.3 2.2 4 6.2 4c2.3 0 3.8 1.3 4.8 2.8C12 5.3 13.5 4 15.8 4c4 0 5.9 4.3 4.2 7.7C19.5 16.4 12 21 12 21z';
+const STELLA='M0 -10 L2.9 -3.1 L10 -3.1 L4.3 1.4 L6.4 8.6 L0 4.4 L-6.4 8.6 L-4.3 1.4 L-10 -3.1 L-2.9 -3.1Z';
+function calzini(){
+  const calz=(x,c,c2,d)=>`<g transform="translate(${x} 46)"><g class="cz-oscilla" style="animation-delay:${d}s">
+   <path d="M-12 0 H12 V44 C12 54 22 56 30 58 C40 61 40 76 28 76 H-2 C-12 76 -14 66 -12 56Z" fill="${c}"/>
+   <path d="M-12 12 H12 M-12 24 H12 M-12 36 H12" stroke="${c2}" stroke-width="4"/>
+   <path d="M22 58 C34 59 40 64 36 72 C34 76 30 76 28 76 H22Z" fill="${c2}"/>
+   <rect x="-14" y="-2" width="28" height="8" rx="3" fill="${c2}"/>
+   <rect x="-4" y="-10" width="8" height="14" rx="2" fill="#a8703a"/></g></g>`;
+  return`<div class="anBox cz-box"><svg viewBox="0 0 320 170" role="img" aria-label="Tre calzini colorati stesi ad asciugare">
+  <rect width="320" height="170" fill="#ffe7ee"/>
+  ${[30,90,150,210,270].map((x,i)=>`<circle class="cz-neve" style="animation-delay:${i*.8}s" cx="${x}" cy="-6" r="3" fill="#fff"/>`).join("")}
+  <path d="M0 34 Q160 56 320 34" stroke="#8a5a2b" stroke-width="2" fill="none"/>
+  ${calz(78,"#e0314f","#fff",0)}${calz(160,"#2f8a5c","#ffd36b",.3)}${calz(242,"#5b6fd6","#ffb3c1",.6)}
+  ${[0,1,2].map(i=>`<path class="cz-cuore" style="animation-delay:${i*1.2}s" transform="translate(${100+i*60} 140) scale(.6)" d="${CUORE}" fill="#c8183a"/>`).join("")}
+  </svg></div>`;
+}
+function teatro(){
+  const pieghe=(x0,w)=>Array.from({length:6},(_,i)=>`<path d="M${x0+i*w/6+w/12} 0 V200" stroke="#7a0f22" stroke-width="3" opacity=".5"/>`).join("");
+  return`<div class="anBox te-box"><svg viewBox="0 0 320 200" role="img" aria-label="Si apre il sipario e compaiono due biglietti">
+  <defs><radialGradient id="te-luce" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#fff6d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient></defs>
+  <rect width="320" height="200" fill="#1a0a10"/>
+  <path d="M120 0 H200 L270 200 H50Z" fill="url(#te-luce)" class="te-faro"/>
+  <rect y="170" width="320" height="30" fill="#5a3518"/>
+  <g class="te-bigl"><g transform="translate(160 112) rotate(-6)">
+   <path d="M-70 -30 H70 V-8 A8 8 0 0 0 70 8 V30 H-70 V8 A8 8 0 0 0 -70 -8Z" fill="#ffd36b" stroke="#c9952e" stroke-width="2"/>
+   <path d="M38 -30 V30" stroke="#c9952e" stroke-dasharray="4 4"/>
+   <text x="-14" y="-6" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="12.5" fill="#7a0f22">Da Quei Ragazzi</text>
+   <text x="-14" y="14" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="11" fill="#7a0f22">18.12 · ore 20:30</text>
+   <text x="54" y="5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="12" fill="#7a0f22">×2</text></g></g>
+  <g class="te-sx"><rect x="0" y="0" width="162" height="200" fill="#b3112f"/>${pieghe(0,162)}</g>
+  <g class="te-dx"><rect x="158" y="0" width="162" height="200" fill="#b3112f"/>${pieghe(158,162)}</g>
+  <path d="M0 0 H320 V26 Q280 40 240 26 Q200 40 160 26 Q120 40 80 26 Q40 40 0 26Z" fill="#8c0f24"/>
+  <path d="M0 24 Q40 38 80 24 Q120 38 160 24 Q200 38 240 24 Q280 38 320 24" stroke="#e7b84b" stroke-width="2" fill="none"/>
+  </svg></div>`;
+}
+function adesivi(){
+  const ad=[["stella",92,70,"#2f8a5c",-12],["cuore",160,64,"#c9d6cf",8],["luna",228,74,"#e7b84b",-6],["rombo",120,120,"#4fbf7a",10],["corona",200,122,"#c9d6cf",-8]];
+  const forma=(t,c)=>t==="stella"?`<path d="${STELLA}" transform="scale(1.6)" fill="${c}"/>`:t==="cuore"?`<path d="${CUORE}" transform="translate(-19 -18) scale(1.6)" fill="${c}"/>`:t==="luna"?`<path d="M6 -16 A16 16 0 1 0 6 16 A12 12 0 1 1 6 -16Z" fill="${c}"/>`:t==="rombo"?`<path d="M0 -16 L12 0 L0 16 L-12 0Z" fill="${c}"/>`:`<path d="M-16 8 L-16 -8 L-8 0 L0 -12 L8 0 L16 -8 L16 8Z" fill="${c}"/>`;
+  return`<div class="anBox ad-box"><svg viewBox="0 0 320 190" role="img" aria-label="Degli adesivi verdi e argento si attaccano su un portatile">
+  <rect width="320" height="190" fill="#e9f3ee"/>
+  <rect x="50" y="22" width="220" height="150" rx="14" fill="#9aa5a0"/><rect x="58" y="30" width="204" height="134" rx="10" fill="#b7c1bc"/>
+  <circle cx="160" cy="97" r="10" fill="#a3ada8"/>
+  ${ad.map(([t,x,y,c,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="ad-attacca" style="animation-delay:${.3+i*.35}s"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${forma(t,c)}</g></g></g>`).join("")}
+  </svg></div>`;
+}
+function orsetto(){
+  return`<div class="anBox or-box"><svg viewBox="0 0 320 190" role="img" aria-label="Un orsetto spunta da dietro una tazza fumante">
+  <rect width="320" height="190" fill="#f6e7da"/>
+  <rect y="160" width="320" height="30" fill="#d8b896"/>
+  <g class="or-spunta"><g transform="translate(196 92)">
+   <circle cx="-14" cy="-26" r="10" fill="#9c6630"/><circle cx="14" cy="-26" r="10" fill="#9c6630"/>
+   <circle cx="-14" cy="-26" r="5" fill="#e8b98a"/><circle cx="14" cy="-26" r="5" fill="#e8b98a"/>
+   <circle cx="0" cy="0" r="28" fill="#b97a3e"/>
+   <ellipse cx="0" cy="10" rx="12" ry="9" fill="#e8b98a"/><ellipse cx="0" cy="6" rx="4" ry="3" fill="#3b230f"/>
+   <circle cx="-10" cy="-6" r="3.4" fill="#3b230f"/><circle cx="10" cy="-6" r="3.4" fill="#3b230f"/>
+   <circle cx="-18" cy="6" r="4" fill="#ff9ab0" opacity=".7"/><circle cx="18" cy="6" r="4" fill="#ff9ab0" opacity=".7"/>
+   <g class="or-zampa"><ellipse cx="34" cy="20" rx="9" ry="11" fill="#b97a3e"/></g></g></g>
+  <path d="M104 74 H196 L188 160 H112Z" fill="#fff" stroke="#e2d2c2" stroke-width="2"/>
+  <rect x="100" y="66" width="100" height="12" rx="5" fill="#f1e4d6" stroke="#e2d2c2" stroke-width="2"/>
+  <path d="M108 104 H192 L188 136 H112Z" fill="#8a5a2b"/>
+  <path transform="translate(139 108) scale(.9)" d="${CUORE}" fill="#f6e7da"/>
+  <g class="or-vapore" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M134 58 C126 46 142 38 134 24"/><path d="M162 58 C154 46 170 38 162 24" style="animation-delay:.6s"/></g>
+  </svg></div>`;
+}
+function collana(){
+  const cat="M70 0 C70 90 130 120 160 122 C190 120 250 90 250 0";
+  return`<div class="anBox co-box"><svg viewBox="0 0 320 200" role="img" aria-label="Una collana con un ciondolo a cuore che luccica">
+  <defs><linearGradient id="co-oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e7b84b"/><stop offset="1" stop-color="#a8761f"/></linearGradient>
+  <clipPath id="co-clip"><path transform="translate(136 124) scale(2)" d="${CUORE}"/></clipPath></defs>
+  <rect width="320" height="200" fill="#5a0f1f"/>
+  <path class="co-catena" d="${cat}" stroke="#e7b84b" stroke-width="3" fill="none" stroke-dasharray="3 3"/>
+  <g class="co-ciondolo"><path d="M160 122 V130" stroke="#e7b84b" stroke-width="2"/>
+   <path transform="translate(136 124) scale(2)" d="${CUORE}" fill="url(#co-oro)" stroke="#a8761f" stroke-width=".8"/>
+   <circle cx="160" cy="150" r="6" fill="#ff4d6d" stroke="#fff1b8" stroke-width="1.5"/>
+   <g clip-path="url(#co-clip)"><rect class="co-luccica" x="120" y="110" width="12" height="80" fill="#fff" opacity=".6" transform="rotate(20 160 150)"/></g></g>
+  ${[[110,60],[214,70],[160,186]].map(([x,y],i)=>`<path class="scint" style="animation-delay:${1.6+i*.4}s" transform="translate(${x} ${y})" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#ffe9a8"/>`).join("")}
+  </svg></div>`;
+}
+function torta(){
+  return`<div class="anBox to-box"><svg viewBox="0 0 320 200" role="img" aria-label="Un portachiavi con una piccola torta che dondola">
+  <rect width="320" height="200" fill="#eaf2fb"/>
+  <circle cx="160" cy="26" r="16" fill="none" stroke="#9aa5b1" stroke-width="5"/>
+  <g class="to-dondola">
+   <path d="M160 42 V62" stroke="#9aa5b1" stroke-width="3" stroke-dasharray="4 2"/>
+   <g transform="translate(160 66)">
+    <rect x="-46" y="70" width="92" height="40" rx="8" fill="#7a4a24"/>
+    <path d="M-46 76 Q-36 88 -26 76 Q-16 88 -6 76 Q4 88 14 76 Q24 88 34 76 Q40 84 46 76 V70 H-46Z" fill="#fff4e6"/>
+    <rect x="-32" y="34" width="64" height="38" rx="7" fill="#9c5a2e"/>
+    <path d="M-32 40 Q-24 50 -16 40 Q-8 50 0 40 Q8 50 16 40 Q24 50 32 40 V34 H-32Z" fill="#fff4e6"/>
+    <circle cx="0" cy="30" r="6" fill="#e0314f"/>
+    ${[-20,0,20].map((x,i)=>`<rect x="${x-2.5}" y="${i===1?6:12}" width="5" height="${i===1?18:22}" rx="2" fill="${["#ffb3c1","#ffd36b","#9fd8ff"][i]}"/><path class="to-fiamma" style="animation-delay:${i*.2}s" d="M${x} ${i===1?-6:0} C${x+5} ${i===1?0:6} ${x+3} ${i===1?6:12} ${x} ${i===1?6:12} C${x-3} ${i===1?6:12} ${x-5} ${i===1?0:6} ${x} ${i===1?-6:0}Z" fill="#ff9f1c"/>`).join("")}
+   </g></g>
+  <g class="to-chiave"><path d="M176 30 L206 64" stroke="#9aa5b1" stroke-width="3"/><circle cx="212" cy="72" r="9" fill="none" stroke="#e7b84b" stroke-width="5"/><path d="M218 80 L244 112 M232 98 l6 -5 M238 106 l6 -5" stroke="#e7b84b" stroke-width="5" stroke-linecap="round"/></g>
+  </svg></div>`;
+}
+function volo(){
+  const nuv=(y,s,d,o)=>`<g class="vo-nuv" style="animation-duration:${d}s;animation-delay:-${d*o}s"><g transform="translate(0 ${y}) scale(${s})" fill="#fff" opacity=".85"><circle cx="0" cy="8" r="12"/><circle cx="16" cy="0" r="16"/><circle cx="36" cy="8" r="12"/><rect x="0" y="8" width="36" height="12"/></g></g>`;
+  return`<div class="anBox vo-box"><svg viewBox="0 0 320 190" role="img" aria-label="Un aereo vola di notte sopra le nuvole">
+  <defs><linearGradient id="vo-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2340"/><stop offset="1" stop-color="#5b4a8a"/></linearGradient></defs>
+  <rect width="320" height="190" fill="url(#vo-cielo)"/>
+  <circle cx="60" cy="40" r="18" fill="#fff6d6"/><circle cx="68" cy="34" r="16" fill="#252d52"/>
+  ${[[120,20],[200,40],[280,18],[250,70],[30,90]].map(([x,y],i)=>`<circle class="stella" style="animation-delay:${i*.5}s" cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("")}
+  ${nuv(130,1.2,16,0)}${nuv(150,1,12,.5)}${nuv(110,.8,20,.3)}
+  <g class="vo-aereo"><g transform="translate(160 86)">
+   <path d="M-46 0 C-46 -9 -30 -12 20 -12 C40 -12 50 -6 54 0 C50 6 40 10 20 10 C-30 10 -46 9 -46 0Z" fill="#fff"/>
+   <path d="M-6 -2 L-26 -34 H-14 L18 -2Z" fill="#dfe6f0"/><path d="M-6 4 L-24 30 H-12 L16 4Z" fill="#c9d3e0"/>
+   <path d="M-40 -4 L-50 -26 H-42 L-28 -6Z" fill="#e0314f"/>
+   ${[-24,-12,0,12,24].map(x=>`<circle cx="${x}" cy="-2" r="2.6" fill="#9fd8ff"/>`).join("")}
+   <path d="M44 -4 C48 -3 50 -1 51 0 L44 0Z" fill="#9fd8ff"/></g></g>
+  ${[0,1,2].map(i=>`<text class="vo-z" style="animation-delay:${i*.8}s" x="150" y="72" font-family="Fredoka,sans-serif" font-weight="600" font-size="${12+i*3}" fill="#ffe9a8">z</text>`).join("")}
   </svg></div>`;
 }
 function rosa(){
