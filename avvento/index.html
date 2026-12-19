@@ -270,6 +270,8 @@ footer{text-align:center;margin-top:22px;font-size:14px;opacity:.8}
 @keyframes vo-aereo{from{translate:0 -4px;rotate:-1deg}to{translate:0 4px;rotate:1deg}}
 @keyframes vo-z{0%{opacity:0;translate:0 0}20%{opacity:1}100%{opacity:0;translate:18px -40px}}
 @media(prefers-reduced-motion:reduce){.anBox *{animation:none!important;opacity:1!important}.te-sx,.te-dx{transform:scaleX(.15)}}
+.mo-pagina{transform-box:view-box;transform-origin:160px 0;animation:mo-gira 4.2s ease-in-out infinite;opacity:0}
+@keyframes mo-gira{0%{transform:scaleX(1);opacity:1}35%{transform:scaleX(-1);opacity:1}36%,100%{transform:scaleX(-1);opacity:0}}
 .spot{display:block;width:100%;height:152px;border:0;border-radius:14px;margin:6px 0 14px}
 .ps{font:600 18px Fredoka,sans-serif;color:var(--red);transform:rotate(-2deg);display:inline-block;background:light-dark(#fff1ec,#2c171b);border:2px dashed var(--red);border-radius:12px;padding:6px 14px}
 .clip{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:6px 0 14px;background:#2a1418}
@@ -337,7 +339,7 @@ const GIORNI = {
  20:{t:"regalo",h:"Un amico per il tuo caffè",orsetto:true,p:["Ogni mattina il primo caffè lo bevi tu, ma oggi qualcuno vuole farti compagnia."],p2:["È morbido, tenerissimo e ti aspetta a ogni colazione.","Un po' come me, ma senza chiedere altri cinque minuti di sonno."]},
  21:{t:"regalo",h:"Vicino al cuore",collana:true,p:["Ci sono cose che si tengono in tasca, altre in un cassetto. Questa invece va tenuta vicino al cuore."],p2:["Così, ogni volta che la sfiori, ricordati che io sono lì, sempre un po' con te."]},
  22:{t:"regalo",h:"Una fetta di magia",torta:true,p:["La torta più famosa del mondo magico l'ha portata un gigante buono, con le scritte un po' storte."],p2:["La tua è più piccola, non si mangia e non fa ingrassare, ma ti accompagnerà ogni volta che torni a casa."]},
- 23:{t:"regalo",h:"Sogni d'oro in volo",volo:true,p:["Manca poco: tra un po' si parte per Sharm, e la mia sirena torna al mare."],p2:["Per il viaggio ho pensato a tutto, anche ai tuoi pisolini in aereo, con un tocco di magia.","Tu dormi pure: al finestrino ci penso io."]},
+ 23:{t:"regalo",h:"Tutti i motivi",motivi:true,p:["Ho provato a contare tutti i motivi per cui ti amo. Non ci stavano in un messaggio, e nemmeno in una casella."],p2:["Così ho cercato un posto più grande dove metterli, e li ho scritti uno per uno, tutti di mio pugno.","Ogni riga è vera. E comunque, non li ho ancora finiti."]},
  24:{t:"regalo",h:"Il gran finale",p:["Buona vigilia, "+NOME+".","Il tuo regalo ti aspetta. Chiudi gli occhi, contami fino a dieci e chiamami."]}
 };
 const ORDINE=[7,15,2,24,19,11,4,22,13,1,18,9,21,6,16,3,12,20,8,14,23,5,10,17];
@@ -438,6 +440,7 @@ function apri(n){
   if(g.collana)h+=collana();
   if(g.torta)h+=torta();
   if(g.volo)h+=volo();
+  if(g.motivi)h+=motivi();
   if(g.rosa)h+=rosa();
   if(g.libro)h+=`<div class="libroBox" role="img" aria-label="Un libro che si apre"><div class="libro">
     <div class="meta sx"></div>
@@ -811,6 +814,22 @@ function volo(){
    ${[-24,-12,0,12,24].map(x=>`<circle cx="${x}" cy="-2" r="2.6" fill="#9fd8ff"/>`).join("")}
    <path d="M44 -4 C48 -3 50 -1 51 0 L44 0Z" fill="#9fd8ff"/></g></g>
   ${[0,1,2].map(i=>`<text class="vo-z" style="animation-delay:${i*.8}s" x="150" y="72" font-family="Fredoka,sans-serif" font-weight="600" font-size="${12+i*3}" fill="#ffe9a8">z</text>`).join("")}
+  </svg></div>`;
+}
+function motivi(){
+  const righe=(x)=>[0,1,2,3,4].map(i=>`<rect x="${x}" y="${78+i*14}" width="${i===4?40:72}" height="3" rx="1.5" fill="#d8c9b2"/>`).join("");
+  return`<div class="anBox mo-box"><svg viewBox="0 0 320 200" role="img" aria-label="Un libro scritto a mano che si sfoglia da solo tra i cuori">
+  <rect width="320" height="200" fill="#fdeef1"/>
+  <ellipse cx="160" cy="176" rx="120" ry="10" fill="#c8183a22"/>
+  <path d="M60 50 Q110 40 160 54 V172 Q110 158 60 168Z" fill="#fffaf0" stroke="#e3d6c2"/>
+  <path d="M260 50 Q210 40 160 54 V172 Q210 158 260 168Z" fill="#fffaf0" stroke="#e3d6c2"/>
+  <text x="110" y="72" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="13" fill="#c8183a">Perché ti amo</text>
+  ${righe(74)}
+  <path transform="translate(198 92) scale(1.6)" d="${CUORE}" fill="#e0314f"/>
+  <text x="210" y="150" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="11" fill="#b3112f">n. 1</text>
+  ${[0,1,2].map(i=>`<g class="mo-pagina" style="animation-delay:${i*1.4}s"><path d="M160 54 Q210 40 260 50 V168 Q210 158 160 172Z" fill="#fffdf7" stroke="#e3d6c2"/><path transform="translate(${196+i*4} ${96}) scale(1.2)" d="${CUORE}" fill="${["#ff8fab","#e0314f","#ffb3c1"][i]}"/>${[0,1,2].map(k=>`<rect x="180" y="${128+k*10}" width="${60-k*12}" height="3" rx="1.5" fill="#d8c9b2"/>`).join("")}</g>`).join("")}
+  <path d="M160 54 V172" stroke="#c9b89c" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`<path class="cz-cuore" style="animation-delay:${i*.9}s" transform="translate(${90+i*44} 40) scale(.6)" d="${CUORE}" fill="#c8183a"/>`).join("")}
   </svg></div>`;
 }
 function rosa(){
