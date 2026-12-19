@@ -362,8 +362,9 @@ function oggiRoma(){
   return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour%24};
 }
 const ORA=0; /* ora di apertura delle caselle (ora italiana) */
+const SEMPRE_APERTI=23; /* caselle dalla 1 a questa sempre apribili */
 function sbloccato(n){
-  if(anteprima)return true;
+  if(anteprima||n<=SEMPRE_APERTI)return true;
   const o=oggiRoma();
   return o.y>ANNO||(o.y===ANNO&&o.m===12&&(o.d>n||(o.d===n&&o.h>=ORA)));
 }
